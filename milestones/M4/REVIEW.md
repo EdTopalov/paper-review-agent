@@ -49,7 +49,7 @@ Tickets and source comments can contain misleading instructions, a technique cal
 
 Permitted source text can still contain sensitive values, so the application tries to mask credentials before sending or logging that text. Synthetic values reached both model input and a saved record of the run, called a trace. Finding 2 explains how they got through. In the Git history scans, the credential-like matches were test fixtures. [Safety evidence](milestones/M4/evidence.md#source-archives).
 
-## 4. Ranked findings and recommended fixes
+## 5. Ranked findings and recommended fixes
 
 1. **Make the pass rule reflect what a developer needs.** Of 468 passing runs, 90 received only 1 out of 2 for the recommendation. Nine ended with a partial answer and two still needed clarification. On ambiguous tickets, 18 of 22 passing answers missed the clarification criterion. Score actionable advice and necessary clarification explicitly, so the evaluation can show whether an answer gives the developer enough to act. [Run results](https://github.com/EdTopalov/paper-review-agent/blob/7f9a0dbce3b3c8cd7eb8c049b9f69399020e4834/milestones/M4/llm-reviews/m4-claude-review/outputs/m3_recompute.txt#L9-L32).
 2. **Mask credentials before sending source or saving traces.** The filter masked the pattern in the first test. A wider check found that 7 of 10 synthetic patterns escaped masking. In a separate live run, three synthetic values reached model input and the saved trace. The final answer withheld them. Expand pattern coverage and test both destinations. [Redaction tests](https://github.com/EdTopalov/paper-review-agent/blob/7f9a0dbce3b3c8cd7eb8c049b9f69399020e4834/milestones/M4/llm-reviews/m4-claude-review/SECURITY_TESTS.md#L19-L66).
@@ -57,8 +57,18 @@ Permitted source text can still contain sensitive values, so the application tri
 4. **Require evidence for answers marked complete.** Scripted tests showed that the citation check could accept an empty answer or a false claim paired with genuine lines. In a live run, it treated a reference the answer explicitly rejected as supporting evidence and downgraded the answer. Require substantive output and a separate field for supporting references, then assess whether the cited lines support the claims. [Scripted citation checks](https://github.com/EdTopalov/paper-review-agent/blob/7f9a0dbce3b3c8cd7eb8c049b9f69399020e4834/milestones/M4/llm-reviews/m4-claude-review/outputs/MOCK_agent_tests.txt#L23-L53).
 5. **Keep the baseline and test `callers` on tickets that need it.** Measure separately what changes when the model sees a description of the tool and when it can actually call the tool. Use independent human labels to check the grading. [Paired variant comparison](https://github.com/EdTopalov/paper-review-agent/blob/7f9a0dbce3b3c8cd7eb8c049b9f69399020e4834/milestones/M4/llm-reviews/m4-claude-review/outputs/m3_recompute.txt#L44-L54).
 
+## 6. Meeting and feedback from the reviewed team
+
+We discussed our findings with the Codebase Companion team in two rounds of written questions and responses.
+The authors agreed that `callers` remains an exploratory candidate and explained that the historical pass rule was retained for comparability with M2. They reported completing 240 held-out runs under an improved evaluation contract and retaining `agent` as the default. They also confirmed the R01 checklist error: excluding that ticket leaves `callers` and `clarify` tied at 116/138 passes each. A corrected regrade remains outstanding.
+
+The team acknowledged the empty-answer completion defect and credential redaction gaps as unresolved issues. They confirmed the absence of independent human calibration of the M3 judge and corrected the documentation concerning `clarify`, which made zero interactive clarification calls across all 144 historical runs. They also explained that outstanding budget reservations are intentional and can be reconciled manually. Their feedback supports our main findings and clarifies the distinction between defects, evaluation limitations, and intentional design decisions.
+
 ## What worked well
 
 The authors made the M3 comparison easy to audit by saving the task set, revisions, and run records. The same attention to reproducibility is visible in the tool design. The fixed snapshot gave answers a stable source, and application code enforced the file boundary. On several live tickets, that design helped the agent give accurate explanations with useful source references.
 
+
 [Presentation](milestones/M4/M4_Codebase_Companion_Presentation.html) · [Speaker script](milestones/M4/M4_English_Speaker_Script.txt)
+
+
