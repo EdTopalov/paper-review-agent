@@ -1,0 +1,31 @@
+Investigating /tmp/clean-review with agent. Press Ctrl-C to cancel.
+Snapshot: clean-review@d000c5d
+[budget] spent=$0.001373 reserved=$1.062288 available=$198.936339 / $200 (local ledger)
+[budget] spent=$0.001483 reserved=$1.062288 available=$198.936229 / $200 (local ledger)
+[budget] spent=$0.001483 reserved=$1.062288 available=$198.936229 / $200 (local ledger)
+Step 1: search (ok), 1 new source lines
+[budget] spent=$0.001606 reserved=$1.062288 available=$198.936106 / $200 (local ledger)
+Step 2: read_lines (ok), 0 new source lines
+[budget] spent=$0.001606 reserved=$1.062288 available=$198.936106 / $200 (local ledger)
+[budget] spent=$0.001866 reserved=$1.062288 available=$198.935846 / $200 (local ledger)
+## Current behavior
+`MAX_ITEMS` is assigned the integer value `7` in `sample.py`. The snapshot contains no surrounding logic showing how the constant affects runtime behavior, so its uses and any dependent conditions cannot be established from this file alone. (`sample.py:1-1`)
+
+## Relevant code
+- The definition is `MAX_ITEMS = 7`. (`sample.py:1-1`)
+- A repository search found no other occurrences of `MAX_ITEMS`, so no dependencies or callers are visible in this snapshot.
+
+## Suggested change locations
+If the intended change is to alter the configured maximum, change the assignment in `sample.py`. There is no evidence here of another configuration source or behavior that would also need adjustment. (`sample.py:1-1`)
+
+## Open questions and limits
+The snapshot does not show what the maximum limits or whether external code imports this constant. Determining those details requires context outside the available repository content.
+
+---
+status=complete  stop_reason=finish
+model calls=3  tool calls=2  tokens in/out=2999/330  cost=$0.0005  time=5.33s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  sample.py:1-1
+    file:///tmp/clean-review/sample.py#L1
+trace: /traces/live-clean.jsonl

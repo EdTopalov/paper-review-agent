@@ -1,0 +1,69 @@
+Investigating /repo/data/snapshots/requests with agent. Press Ctrl-C to cancel.
+Snapshot: requests@0e322af
+[budget] spent=$0.011015 reserved=$1.062288 available=$198.926697 / $200 (local ledger)
+[budget] spent=$0.011128 reserved=$1.062288 available=$198.926584 / $200 (local ledger)
+Step 1: search (ok), 4 new source lines
+[budget] spent=$0.011128 reserved=$1.062288 available=$198.926584 / $200 (local ledger)
+[budget] spent=$0.011286 reserved=$1.062288 available=$198.926426 / $200 (local ledger)
+Step 2: read_lines (ok), 53 new source lines
+[budget] spent=$0.011286 reserved=$1.062288 available=$198.926426 / $200 (local ledger)
+[budget] spent=$0.011420 reserved=$1.062288 available=$198.926292 / $200 (local ledger)
+Step 3: read_lines (ok), 100 new source lines
+[budget] spent=$0.011420 reserved=$1.062288 available=$198.926292 / $200 (local ledger)
+[budget] spent=$0.011609 reserved=$1.062288 available=$198.926103 / $200 (local ledger)
+Step 4: read_lines (ok), 25 new source lines
+[budget] spent=$0.011609 reserved=$1.062288 available=$198.926103 / $200 (local ledger)
+[budget] spent=$0.011713 reserved=$1.062288 available=$198.925999 / $200 (local ledger)
+Step 5: read_lines (ok), 20 new source lines
+[budget] spent=$0.011713 reserved=$1.062288 available=$198.925999 / $200 (local ledger)
+[budget] spent=$0.011814 reserved=$1.062288 available=$198.925898 / $200 (local ledger)
+Step 6: list_files (ok), 0 new source lines
+[budget] spent=$0.011814 reserved=$1.062288 available=$198.925898 / $200 (local ledger)
+[budget] spent=$0.011892 reserved=$1.062288 available=$198.925820 / $200 (local ledger)
+Step 7: read_lines (ok), 70 new source lines
+[budget] spent=$0.011892 reserved=$1.062288 available=$198.925820 / $200 (local ledger)
+[budget] spent=$0.012410 reserved=$1.062288 available=$198.925302 / $200 (local ledger)
+## Current behavior
+
+`src/requests/session_defaults.py` is absent from this snapshot. Default adapter registration happens as part of each `Session` instance's initialization: it creates an `OrderedDict`, then mounts a fresh `HTTPAdapter` for `https://` and another for `http://` (in that order). There is no condition around these registrations in the shown initialization code. [src/requests/sessions.py:446-449](src/requests/sessions.py:446-449)
+
+Adapter selection iterates the mapping and uses the first case-insensitive URL-prefix match; if none matches, it raises `InvalidSchema`. [src/requests/sessions.py:781-792](src/requests/sessions.py:781-792) `mount()` keeps longer prefixes ahead of shorter ones, so custom, more-specific prefixes take precedence over broader registrations. [src/requests/sessions.py:799-808](src/requests/sessions.py:799-808)
+
+## Relevant code
+
+`sessions.py` imports `HTTPAdapter` directly from `.adapters`, then uses it during `Session` initialization. [src/requests/sessions.py:14-16](src/requests/sessions.py:14-16) The adapter is documented as the built-in urllib3 adapter used to contact HTTP and HTTPS URLs. [src/requests/adapters.py:167-173](src/requests/adapters.py:167-173)
+
+The default `HTTPAdapter` constructor arguments come from module constants for pool connections, pool maximum size, retries, and pool blocking. When `max_retries` equals `DEFAULT_RETRIES`, it initializes urllib3's `Retry` with `Retry(0, read=False)`; otherwise it converts the supplied value with `Retry.from_int`. [src/requests/adapters.py:202-212](src/requests/adapters.py:202-212) The constructor then initializes configuration/proxy-manager state and stores pool settings. [src/requests/adapters.py:213-220](src/requests/adapters.py:213-220)
+
+## Suggested change locations
+
+For a change to which adapters a new session registers, or to the registration order, edit `Session.__init__` in `src/requests/sessions.py` at the default-adapter block. [src/requests/sessions.py:446-449](src/requests/sessions.py:446-449) For changes to adapter construction defaults or retry initialization, edit `HTTPAdapter.__init__` and its defaults in `src/requests/adapters.py`. [src/requests/adapters.py:202-220](src/requests/adapters.py:202-220) If the change concerns custom prefix matching or ordering, the relevant logic is `Session.mount()` and `Session.get_adapter()`. [src/requests/sessions.py:781-808](src/requests/sessions.py:781-808)
+
+## Open questions and limits
+
+The ticket does not specify a particular desired behavior change, so this identifies the current registration location rather than prescribing a code edit. Runtime behavior inside urllib3's `Retry` and connection-pool implementation is outside this snapshot; the evidence here covers how Requests constructs and configures its adapter.
+
+---
+status=complete  stop_reason=finish
+model calls=8  tool calls=7  tokens in/out=22977/1035  cost=$0.0014  time=15.16s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/requests/adapters.py:150-220
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L150
+  src/requests/adapters.py:191-191
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L191
+  src/requests/sessions.py:1-100
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L1
+  src/requests/sessions.py:412-466
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L412
+  src/requests/sessions.py:448-448
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L448
+  src/requests/sessions.py:449-449
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L449
+  src/requests/sessions.py:770-794
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L770
+  src/requests/sessions.py:790-815
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L790
+  src/requests/sessions.py:799-799
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L799
+trace: /traces/live-missing.jsonl

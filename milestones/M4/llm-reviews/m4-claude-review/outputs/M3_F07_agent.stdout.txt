@@ -1,0 +1,94 @@
+## Current behavior
+
+Outside a request, `url_for` builds an external URL by default. The `flask.url_for` helper delegates to `current_app.url_for`, and requires an active request or application context. An app context alone does not supply the host: with no request, Flask creates a URL adapter only if `SERVER_NAME` is set. Otherwise it raises the reported `RuntimeError`, whose message also points to `APPLICATION_ROOT` and `PREFERRED_URL_SCHEME`. [src/flask/helpers.py:185-189] [src/flask/helpers.py:220-222] [src/flask/app.py:1041-1058]
+
+With no request, Flask binds the URL map using `SERVER_NAME` as the server name, `APPLICATION_ROOT` as the script name, and `PREFERRED_URL_SCHEME` as the adapter scheme. Defaults include `SERVER_NAME=None`, `APPLICATION_ROOT="/"`, and `PREFERRED_URL_SCHEME="http"`. Thus a wrong host points first to `SERVER_NAME` (including configured host/port); a wrong scheme points to `PREFERRED_URL_SCHEME`, unless `_scheme` is explicitly supplied. [src/flask/app.py:184-185] [src/flask/app.py:198-198] [src/flask/app.py:430-439] [src/flask/app.py:1060-1079]
+
+With a request, the adapter is bound to the request environment. URLs are internal by default; `_external=True` requests an external URL, and supplying `_scheme` makes the default external. Supplying `_scheme` with `_external=False` raises `ValueError`. The outside-request configuration is documented to apply only when there is no active request. [src/flask/app.py:416-429] [src/flask/app.py:1023-1040] [src/flask/app.py:1065-1068] [src/flask/app.py:988-995]
+
+## Relevant code
+
+- `flask.url_for` forwards to the current app and documents external URLs as the default outside a request. [src/flask/helpers.py:176-203] [src/flask/helpers.py:220-222]
+- `Flask.create_url_adapter` chooses request-environment binding or, without a request, binds with `SERVER_NAME`, `APPLICATION_ROOT`, and `PREFERRED_URL_SCHEME`; it returns `None` if no server name is configured. [src/flask/app.py:401-439]
+- `Flask.url_for` selects an adapter, defaults to external outside a request, and passes `_scheme` and externality options to the adapter’s `build`. [src/flask/app.py:1023-1079]
+
+## Suggested change locations
+
+For the background-job case, configure `SERVER_NAME` to the intended domain and set `PREFERRED_URL_SCHEME` (for example, `https`) and `APPLICATION_ROOT` if needed; ensure the job enters an application context when calling `flask.url_for`. This is a configuration recommendation, not a claim about the job’s current setup. [src/flask/app.py:430-439] [src/flask/app.py:988-995] [src/flask/helpers.py:185-189]
+
+If the intended change is to URL-generation behavior rather than deployment configuration, the relevant code belongs in `Flask.create_url_adapter` (no-request binding inputs) or `Flask.url_for` (outside-request defaults and options), not in a background-job-specific path. [src/flask/app.py:401-439] [src/flask/app.py:1023-1079]
+
+## Open questions and limits
+
+The ticket does not say whether the job has an app context or which host, port, scheme, or application root it expects; inspect its setup/configuration before making a specific edit. URL formatting details in the adapter are provided by Werkzeug, which was not inspected here.
+
+---
+status=complete  stop_reason=finish
+model calls=13  tool calls=11  tokens in/out=51546/2320  cost=$0.0026  time=24.5s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/flask/app.py:143-143
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L143
+  src/flask/app.py:158-158
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L158
+  src/flask/app.py:170-195
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L170
+  src/flask/app.py:184-184
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L184
+  src/flask/app.py:192-202
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L192
+  src/flask/app.py:198-198
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L198
+  src/flask/app.py:380-450
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L380
+  src/flask/app.py:401-401
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L401
+  src/flask/app.py:413-413
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L413
+  src/flask/app.py:427-427
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L427
+  src/flask/app.py:432-432
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L432
+  src/flask/app.py:434-434
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L434
+  src/flask/app.py:436-436
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L436
+  src/flask/app.py:547-547
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L547
+  src/flask/app.py:550-550
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L550
+  src/flask/app.py:569-569
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L569
+  src/flask/app.py:597-597
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L597
+  src/flask/app.py:600-600
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L600
+  src/flask/app.py:601-601
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L601
+  src/flask/app.py:980-1018
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L980
+  src/flask/app.py:991-991
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L991
+  src/flask/app.py:993-993
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L993
+  src/flask/app.py:1020-1095
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1020
+  src/flask/app.py:1054-1054
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1054
+  src/flask/app.py:1055-1055
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1055
+  src/flask/app.py:1056-1056
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1056
+  src/flask/app.py:1416-1416
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1416
+  src/flask/app.py:1417-1417
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1417
+  src/flask/app.py:1419-1419
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1419
+  src/flask/app.py:1421-1421
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1421
+  src/flask/helpers.py:165-222
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/helpers.py#L165
+  src/flask/helpers.py:176-176
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/helpers.py#L176
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F07_agent.jsonl

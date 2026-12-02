@@ -1,0 +1,108 @@
+## Current behavior
+
+An explicit `auth=None` does **not reliably opt out of authentication**. In `Session.prepare_request`, `request.auth` is tested for truthiness, not whether the caller supplied it: when `trust_env` is true and both request auth and `Session.auth` are falsey, Requests looks up credentials in netrc. Those credentials are then passed to request preparation and can produce an `Authorization` header. `trust_env` defaults to true. (`src/requests/sessions.py:478-495`, `src/requests/sessions.py:436-438`)
+
+With a truthy `Session.auth`, netrc is not consulted during initial preparation; `merge_setting` makes the session auth the selected auth when request auth is `None`. Thus `auth=None` also does not override a truthy session auth. (`src/requests/sessions.py:478-495`, `src/requests/sessions.py:61-77`)
+
+Netrc lookup uses the path in `NETRC` if set; otherwise it checks `~/.netrc` and `~/_netrc`. It matches the URL host (port stripped), returns login/password when a matching entry exists, and ordinarily skips absent, unreadable, or malformed files. (`src/requests/utils.py:204-233`, `src/requests/utils.py:235-253`)
+
+On redirects, Requests strips an existing `Authorization` header when `should_strip_auth` says the redirect warrants it, then independently checks netrc for the redirected URL whenever `trust_env` is true. A matching new-host netrc entry is applied even if the original credentials came from `Session.auth`; this redirect step does not consult `Session.auth`. If no new netrc auth is found, the old header remains when it was not stripped, or remains absent when it was stripped. (`src/requests/sessions.py:282-300`)
+
+## Relevant code
+
+- Initial auth selection and preparation: `Session.prepare_request` checks `trust_env`, request auth, and session auth, then merges auth settings. (`src/requests/sessions.py:478-498`)
+- `merge_setting` returns session auth when request auth is `None`; for non-dictionary settings, a non-`None` request value takes precedence. (`src/requests/sessions.py:61-77`)
+- `PreparedRequest.prepare_auth` can also extract credentials embedded in the URL when its auth argument is `None`; otherwise a truthy auth handler is invoked to modify the request. (`src/requests/models.py:588-608`)
+- Redirect rebuilding strips credentials conditionally and re-applies netrc auth based on `trust_env`. (`src/requests/sessions.py:282-300`)
+- Netrc lookup details and normal parse/permission-error handling: `src/requests/utils.py:204-254`.
+
+## Suggested change locations
+
+If the intended API is that explicitly passing `auth=None` disables both netrc and session authentication for one call, the initial selection/merge policy belongs in `Session.prepare_request` and likely `merge_setting` (or a dedicated auth-specific merge path): the current logic cannot distinguish omitted auth from explicitly supplied `None`, and `merge_setting` falls back to session auth for `None`. (`src/requests/sessions.py:478-495`, `src/requests/sessions.py:61-77`)
+
+Redirect behavior would need a separate policy decision and likely a corresponding change in `Session.rebuild_auth`: it currently performs a trust-env netrc lookup without regard to the original call’s auth choice or session auth. (`src/requests/sessions.py:282-300`) `trust_env=False` already prevents these netrc lookups, but also opts out of other environment-derived behavior as its documentation indicates. (`src/requests/sessions.py:436-438`)
+
+## Open questions and limits
+
+The ticket does not specify whether explicit `auth=None` should suppress URL-embedded credentials, nor whether a redirect to a different host should be allowed to acquire credentials from that host’s netrc entry. `PreparedRequest.prepare_auth` separately processes URL credentials when auth is `None`. (`src/requests/models.py:588-595`)
+
+The netrc parser itself is Python’s standard-library dependency; its internal parsing rules are outside this Requests snapshot. This explanation reflects the Requests code shown here, not external behavior beyond those calls.
+
+---
+status=complete  stop_reason=finish
+model calls=11  tool calls=10  tokens in/out=40616/1570  cost=$0.0020  time=18.02s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/requests/models.py:560-615
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/models.py#L560
+  src/requests/models.py:588-588
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/models.py#L588
+  src/requests/sessions.py:46-46
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L46
+  src/requests/sessions.py:61-61
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L61
+  src/requests/sessions.py:61-90
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L61
+  src/requests/sessions.py:250-325
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L250
+  src/requests/sessions.py:297-297
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L297
+  src/requests/sessions.py:298-298
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L298
+  src/requests/sessions.py:316-316
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L316
+  src/requests/sessions.py:386-386
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L386
+  src/requests/sessions.py:425-444
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L425
+  src/requests/sessions.py:438-438
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L438
+  src/requests/sessions.py:450-505
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L450
+  src/requests/sessions.py:480-480
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L480
+  src/requests/sessions.py:481-481
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L481
+  src/requests/sessions.py:684-684
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L684
+  src/requests/sessions.py:757-757
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L757
+  src/requests/utils.py:61-61
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L61
+  src/requests/utils.py:204-204
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L204
+  src/requests/utils.py:204-254
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L204
+  src/requests/utils.py:205-205
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L205
+  src/requests/utils.py:207-207
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L207
+  src/requests/utils.py:208-208
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L208
+  src/requests/utils.py:209-209
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L209
+  src/requests/utils.py:211-211
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L211
+  src/requests/utils.py:214-214
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L214
+  src/requests/utils.py:216-216
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L216
+  src/requests/utils.py:218-218
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L218
+  src/requests/utils.py:228-228
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L228
+  src/requests/utils.py:232-232
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L232
+  src/requests/utils.py:245-245
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L245
+  src/requests/utils.py:246-246
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L246
+  src/requests/utils.py:248-248
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L248
+  src/requests/utils.py:249-249
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L249
+  src/requests/utils.py:250-250
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L250
+  src/requests/utils.py:252-252
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/utils.py#L252
+trace: /home/masha1313/review/m4-claude-review/traces/FT02_netrc_agent.jsonl

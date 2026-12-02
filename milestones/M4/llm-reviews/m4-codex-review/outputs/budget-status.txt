@@ -1,0 +1,2 @@
+Budget unavailable: unable to open database file
+exit=2

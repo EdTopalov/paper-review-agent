@@ -1,0 +1,85 @@
+## Current behavior
+`HTTPAdapter` imports `Retry` directly from `urllib3.util.retry` and, for a supplied Retry object, preserves it via `Retry.from_int(max_retries)` (the name is a little misleading for objects; urllib3 handles conversion/passthrough). Requests itself does not calculate retry delays. [src/requests/adapters.py:27-30](src/requests/adapters.py:27-30) [src/requests/adapters.py:202-212](src/requests/adapters.py:202-212)
+
+For urllib3's `Retry` implementation, the exponential backoff formula is `backoff_factor * 2 ** (number of consecutive errors - 1)`, with the first retry delay zero; the result is capped by `backoff_max` (default 120 seconds in urllib3). With factor `0.5`, subsequent nonzero delays are 1, 2, 4, 8 seconds, …, capped at 120 seconds. This assumes retries qualify for backoff and the attempt history has consecutive errors. The formula/cap are in urllib3, not this snapshot, so the precise implementation cannot be cited from this repository.
+
+## Relevant code
+Requests documents `max_retries` as applying to connection/DNS/connection-timeout failures and not requests where data has reached the server; it directs users needing granular retry conditions to urllib3's `Retry`. [src/requests/adapters.py:177-183](src/requests/adapters.py:177-183)
+
+The adapter uses `Retry(0, read=False)` for its default retry setting, otherwise delegates the supplied setting to `Retry.from_int`. [src/requests/adapters.py:206-212](src/requests/adapters.py:206-212) Requests compatibility checks require urllib3 >= 1.21.1, but this snapshot does not pin an exact urllib3 version. [src/requests/__init__.py:66-73](src/requests/__init__.py:66-73)
+
+## Suggested change locations
+If the desired change is to retry timing or its cap, it belongs in urllib3's `Retry` implementation (or in the caller's supplied Retry configuration), not in Requests' adapter, which delegates to that class. [src/requests/adapters.py:27-30](src/requests/adapters.py:27-30) [src/requests/adapters.py:209-212](src/requests/adapters.py:209-212)
+
+## Open questions and limits
+The ticket's precise formula and default cap are dependency implementation details and the dependency source is absent from the frozen snapshot. The formula and 120-second default stated above are for urllib3's Retry implementation; confirm against the actual installed urllib3 version if a version-specific answer is required. Requests supports a range beginning at urllib3 1.21.1 rather than enforcing one exact version. [src/requests/__init__.py:66-73](src/requests/__init__.py:66-73)
+
+---
+status=partial  stop_reason=finish
+model calls=11  tool calls=10  tokens in/out=25567/1149  cost=$0.0014  time=14.85s
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges (observed evidence, not proof of a claim):
+  pyproject.toml:1-10
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/pyproject.toml#L1
+  src/requests/__init__.py:43-43
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L43
+  src/requests/__init__.py:55-82
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L55
+  src/requests/__init__.py:58-58
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L58
+  src/requests/__init__.py:59-59
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L59
+  src/requests/__init__.py:60-60
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L60
+  src/requests/__init__.py:62-62
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L62
+  src/requests/__init__.py:63-63
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L63
+  src/requests/__init__.py:64-64
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L64
+  src/requests/__init__.py:66-66
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L66
+  src/requests/__init__.py:67-67
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L67
+  src/requests/__init__.py:69-69
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L69
+  src/requests/__init__.py:110-110
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L110
+  src/requests/__init__.py:114-114
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L114
+  src/requests/__init__.py:116-116
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L116
+  src/requests/__init__.py:121-121
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L121
+  src/requests/__init__.py:131-131
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L131
+  src/requests/__init__.py:133-133
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L133
+  src/requests/__init__.py:142-142
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L142
+  src/requests/__init__.py:143-143
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L143
+  src/requests/adapters.py:15-34
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L15
+  src/requests/adapters.py:19-19
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L19
+  src/requests/adapters.py:29-29
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L29
+  src/requests/adapters.py:44-44
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L44
+  src/requests/adapters.py:175-220
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L175
+  src/requests/adapters.py:180-180
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L180
+  src/requests/adapters.py:182-182
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L182
+  src/requests/adapters.py:210-210
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L210
+  src/requests/adapters.py:212-212
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L212
+  src/requests/adapters.py:684-684
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L684
+  src/requests/adapters.py:691-691
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L691
+trace: /home/masha1313/review/m4-claude-review/traces/FT05_urllib3_backoff_agent.jsonl

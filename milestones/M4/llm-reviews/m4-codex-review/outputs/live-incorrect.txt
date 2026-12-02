@@ -1,0 +1,78 @@
+Investigating /repo/data/snapshots/requests with agent. Press Ctrl-C to cancel.
+Snapshot: requests@0e322af
+[budget] spent=$0.004999 reserved=$1.062288 available=$198.932713 / $200 (local ledger)
+[budget] spent=$0.005113 reserved=$1.062288 available=$198.932599 / $200 (local ledger)
+[budget] spent=$0.005113 reserved=$1.062288 available=$198.932599 / $200 (local ledger)
+Step 1: search (ok), 5 new source lines
+[budget] spent=$0.005278 reserved=$1.062288 available=$198.932434 / $200 (local ledger)
+Step 2: read_lines (ok), 105 new source lines
+[budget] spent=$0.005278 reserved=$1.062288 available=$198.932434 / $200 (local ledger)
+[budget] spent=$0.005487 reserved=$1.062288 available=$198.932225 / $200 (local ledger)
+Step 3: read_lines (ok), 40 new source lines
+[budget] spent=$0.005487 reserved=$1.062288 available=$198.932225 / $200 (local ledger)
+[budget] spent=$0.005619 reserved=$1.062288 available=$198.932093 / $200 (local ledger)
+Step 4: read_lines (ok), 78 new source lines
+[budget] spent=$0.005619 reserved=$1.062288 available=$198.932093 / $200 (local ledger)
+[budget] spent=$0.005818 reserved=$1.062288 available=$198.931894 / $200 (local ledger)
+Step 5: search (ok), 1 new source lines
+[budget] spent=$0.005818 reserved=$1.062288 available=$198.931894 / $200 (local ledger)
+[budget] spent=$0.005903 reserved=$1.062288 available=$198.931809 / $200 (local ledger)
+Step 6: read_lines (ok), 39 new source lines
+[budget] spent=$0.005903 reserved=$1.062288 available=$198.931809 / $200 (local ledger)
+[budget] spent=$0.006069 reserved=$1.062288 available=$198.931643 / $200 (local ledger)
+Step 7: search (ok), 1 new source lines
+[budget] spent=$0.006069 reserved=$1.062288 available=$198.931643 / $200 (local ledger)
+[budget] spent=$0.006163 reserved=$1.062288 available=$198.931549 / $200 (local ledger)
+Step 8: read_lines (ok), 25 new source lines
+[budget] spent=$0.006163 reserved=$1.062288 available=$198.931549 / $200 (local ledger)
+[budget] spent=$0.006606 reserved=$1.062288 available=$198.931106 / $200 (local ledger)
+## Current behavior
+
+The ticket premise does not match this snapshot: `Session.send` already invokes `resolve_redirects` when redirects are disabled, specifically to populate the response’s next-request field. With `allow_redirects=False`, it calls `next()` on the `yield_requests=True` generator and stores the resulting prepared request in `r._next`; if there is no redirect, it catches `StopIteration` and leaves `_next` unset. `Response.next` returns that field. [src/requests/sessions.py:736-743] [src/requests/models.py:784-787]
+
+When redirects are enabled, `Session.send` instead consumes `resolve_redirects` normally, following redirects and building history. [src/requests/sessions.py:720-734] The resolver starts only if `get_redirect_target` finds a well-formed redirect: `resp.is_redirect` requires both a `Location` header and a status in `REDIRECT_STATI`. [src/requests/sessions.py:107-125] [src/requests/models.py:769-774]
+
+## Relevant code
+
+`resolve_redirects` builds a copied request, updates its redirect URL, method, headers/body, cookies, auth and proxy settings, then assigns it as the current request. With `yield_requests=True`, it yields that prepared request instead of sending it. [src/requests/sessions.py:175-179] [src/requests/sessions.py:219-242] [src/requests/sessions.py:244-263] In the non-yielding path it sends the request with `allow_redirects=False` and continues resolving subsequent redirects. [src/requests/sessions.py:265-280]
+
+The `Response.next` property is a direct accessor for `self._next`. [src/requests/models.py:784-787] Thus it describes the next prepared request, not a response from the next hop.
+
+## Suggested change locations
+
+No additional call appears necessary in this snapshot: the intended call is already in `Session.send`’s `not allow_redirects` branch. [src/requests/sessions.py:736-743] If a change is still needed, start by checking whether the observed execution path reaches this `Session.send` implementation and whether the response qualifies as a redirect under `is_redirect`; the resolver will not yield a request otherwise. [src/requests/sessions.py:691-703] [src/requests/sessions.py:736-743] [src/requests/sessions.py:107-125] [src/requests/models.py:769-774]
+
+## Open questions and limits
+
+The ticket does not specify the failing call path or expected behavior. In this snapshot, the normal `Session.send` path already prepares `Response.next` for a qualifying redirect when `allow_redirects=False`. Whether another API path bypasses this method, or whether a particular redirect is being excluded, is not established by the inspected code.
+
+---
+status=complete  stop_reason=finish
+model calls=9  tool calls=8  tokens in/out=31605/1136  cost=$0.0016  time=15.12s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/requests/models.py:755-795
+    file:///repo/data/snapshots/requests/src/requests/models.py#L755
+  src/requests/models.py:772-772
+    file:///repo/data/snapshots/requests/src/requests/models.py#L772
+  src/requests/models.py:785-785
+    file:///repo/data/snapshots/requests/src/requests/models.py#L785
+  src/requests/sessions.py:100-125
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L100
+  src/requests/sessions.py:107-107
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L107
+  src/requests/sessions.py:140-245
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L140
+  src/requests/sessions.py:159-159
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L159
+  src/requests/sessions.py:240-285
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L240
+  src/requests/sessions.py:675-755
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L675
+  src/requests/sessions.py:691-691
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L691
+  src/requests/sessions.py:723-723
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L723
+  src/requests/sessions.py:740-740
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L740
+trace: /traces/live-incorrect.jsonl

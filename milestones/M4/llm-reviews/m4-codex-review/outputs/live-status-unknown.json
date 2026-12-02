@@ -1,0 +1,81 @@
+{
+  "limit_usd": 200.0,
+  "spent_usd": 0.00930549,
+  "reserved_usd": 1.062288,
+  "available_usd": 198.92840651,
+  "pricing_version": "2026-10-27-standard-30m-149847ab8ae4",
+  "unsettled": [
+    {
+      "id": "388fd81ce03d4768a4fa43ea04e8e60a",
+      "launch_id": "a357d4415b5f4808903c118f8316be59",
+      "model": "gpt-6-luna",
+      "status": "uncertain",
+      "reserved_n": 265572000
+    },
+    {
+      "id": "ed508ee5374b4ac68b235112179ad32b",
+      "launch_id": "a357d4415b5f4808903c118f8316be59",
+      "model": "gpt-6-luna",
+      "status": "uncertain",
+      "reserved_n": 265572000
+    },
+    {
+      "id": "0b96ed00eeea4a4ba0969e237dce085e",
+      "launch_id": "a357d4415b5f4808903c118f8316be59",
+      "model": "gpt-6-luna",
+      "status": "uncertain",
+      "reserved_n": 265572000
+    },
+    {
+      "id": "b05c8c8dfb694ba685690de28c3f7952",
+      "launch_id": "a357d4415b5f4808903c118f8316be59",
+      "model": "gpt-6-luna",
+      "status": "uncertain",
+      "reserved_n": 265572000
+    }
+  ],
+  "launches": [
+    {
+      "launch_id": "372297aae84f4d0293b0f501dfe3a871",
+      "calls": 9,
+      "spent_usd": 0.001740635,
+      "reserved_usd": 0.0
+    },
+    {
+      "launch_id": "5f80c3b045ad47199d98033a8e4b9726",
+      "calls": 14,
+      "spent_usd": 0.00269971,
+      "reserved_usd": 0.0
+    },
+    {
+      "launch_id": "978cb0c6b82d4f1b96726d50447a174d",
+      "calls": 3,
+      "spent_usd": 0.000492625,
+      "reserved_usd": 0.0
+    },
+    {
+      "launch_id": "991e612ab0134d9e8253f7b97ace5d89",
+      "calls": 10,
+      "spent_usd": 0.001373285,
+      "reserved_usd": 0.0
+    },
+    {
+      "launch_id": "a357d4415b5f4808903c118f8316be59",
+      "calls": 4,
+      "spent_usd": 0.0,
+      "reserved_usd": 1.062288
+    },
+    {
+      "launch_id": "c700332dd3b64c54b0ccc5fb64e8e3d8",
+      "calls": 7,
+      "spent_usd": 0.00139279,
+      "reserved_usd": 0.0
+    },
+    {
+      "launch_id": "f596198e006c4d95b5646f9521deffaa",
+      "calls": 9,
+      "spent_usd": 0.001606445,
+      "reserved_usd": 0.0
+    }
+  ]
+}

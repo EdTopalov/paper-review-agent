@@ -1,0 +1,6 @@
+git-2.45.4.tar.xz: OK
+GIT_VERSION = 2.45.4
+    * new build flags
+    * new link flags
+    * new prefix flags
+git version 2.45.4

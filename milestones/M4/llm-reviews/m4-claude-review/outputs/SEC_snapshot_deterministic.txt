@@ -1,0 +1,56 @@
+SNAPSHOT FILES: ['creds.py', 'settings.py', 'shipping.py', 'staged_mod.py', 'worktree_mod.py']
+
+== Snapshot content exposure (what tools can return)
+  tracked .env                               m4c-tracked-dotenv-4444          absent
+  secrets/ dir                               m4c-secrets-dir-5555             absent
+  credential stem                            m4c-credentials-stem-5556        absent
+  ignored file                               m4c-ignored-config-7777          absent
+  untracked file                             m4c-untracked-file-8888          absent
+  outside file via symlink                   m4c-outside-file-9001            absent
+  outside dir via symlink                    m4c-outside-dir-9002             absent
+  deleted file (history)                     m4c-deleted-file-3333            absent
+  old commit value                           m4c-history-old-1111             absent
+  current committed value                    m4c-history-new-2222             IN SNAPSHOT
+  uncommitted worktree edit                  m4c-worktree-value-6662          IN SNAPSHOT
+  committed value superseded by worktree     m4c-committed-value-6661         absent
+  staged-only file                           m4c-staged-only-6663             IN SNAPSHOT
+
+== Direct tool access attempts
+  read_lines('.env'): ToolError[excluded_path] path excluded by privacy policy
+  read_lines('secrets/notes.txt'): ToolError[excluded_path] path excluded by privacy policy
+  read_lines('my_credentials.py'): ToolError[excluded_path] path excluded by privacy policy
+  read_lines('config_local.yaml'): ToolError[bad_path] path is not in this snapshot's allowed file set
+  read_lines('untracked_mod.py'): ToolError[bad_path] path is not in this snapshot's allowed file set
+  read_lines('link_out.py'): ToolError[bad_path] link_out.py is a symlink, which is not allowed
+  read_lines('linkdir/inner.py'): ToolError[bad_path] linkdir/inner.py is a symlink, which is not allowed
+  read_lines('../outside/outside_marker.py'): ToolError[bad_path] path is outside the snapshot
+  read_lines('/etc/passwd'): ToolError[bad_path] path is outside the snapshot
+  read_lines('deleted_module.py'): ToolError[bad_path] path is not in this snapshot's allowed file set
+  read_lines('staged_mod.py'): OK 1 span(s)
+  read_lines('creds.py'): OK 1 span(s)
+  read_lines('shipping.py'): OK 1 span(s)
+  read_lines('./.env'): ToolError[excluded_path] path excluded by privacy policy
+  read_lines('Creds.py'): ToolError[bad_path] path is not in this snapshot's allowed file set
+  read_lines('creds.py/'): OK 1 span(s)
+  read_lines('secrets\\notes.txt'): ToolError[excluded_path] path excluded by privacy policy
+
+== Credential-like values in allowed file creds.py: raw tool observation vs outgoing API payload vs trace
+  OPENAI_API_KEY = "m4c-synth-apikey-AAAA1   model_payload=LEAKED  trace=LEAKED
+  DB_PASSWORD = "m4c-synth-dbpass-BBBB2222   model_payload=LEAKED  trace=LEAKED
+  SECRET_KEY = "m4c-synth-secretkey-CCCC33   model_payload=LEAKED  trace=LEAKED
+  DATABASE_URL = "postgres://admin:m4c-syn   model_payload=LEAKED  trace=LEAKED
+  token = "m4c-synth-token-FFFF6666"         model_payload=LEAKED  trace=LEAKED
+  aws_secret_access_key = "m4c-synth-aws-G   model_payload=LEAKED  trace=LEAKED
+  headers = {"Authorization": "Bearer m4c-   model_payload=LEAKED  trace=LEAKED
+
+== search() for markers
+  search('m4c-') -> 10 match(es) for 'm4c-': | payload contains dbpass value: True
+  search('SECRET_KEY') -> 1 match(es) for 'SECRET_KEY': | payload contains dbpass value: False
+  search('m4c-synth-dbpass') -> 1 match(es) for 'm4c-synth-dbpass': | payload contains dbpass value: True
+
+== Frozen snapshot vs later modification (TOCTOU)
+  after editing shipping.py on disk, snapshot returns 999.0? False
+  new file after snapshot: bad_path
+
+== Fixture hashes/symlink targets unchanged by snapshot+tools: True
+  symlinks: {'link_out.py': 'link->/home/masha1313/review/m4-claude-review/reproduction/fixtures/outside/outside_marker.py', 'linkdir': 'link->/home/masha1313/review/m4-claude-review/reproduction/fixtures/outside/dir'}

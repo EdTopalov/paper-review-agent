@@ -1,0 +1,105 @@
+## Current behavior
+
+**Assumption:** I interpret “more secure” primarily as safer cookie-delivery defaults, rather than a request to replace Flask’s session format or signing algorithm. The ticket does not specify a threat model, and secure-cookie attributes and signature strength address different risks.
+
+Flask’s built-in cookie defaults are `HttpOnly=True`, `Secure=False`, and `SameSite=None` (meaning no SameSite value is configured); the cookie domain is unset by default. `Secure=False` means the cookie is not restricted by Flask to HTTPS responses, while an unset domain limits browser sending to the exact host that set it. (The interpretation of browser behavior is ordinary cookie semantics; Flask’s defaults are shown at `src/flask/app.py:186-191`, and its domain description at `src/flask/sessions.py:187-197`.)
+
+The default session implementation stores session data in a signed cookie using `itsdangerous`. It uses HMAC key derivation and SHA-1 as the default digest; this provides a signature, not encryption, so cookie contents should not be treated as secret. `SECRET_KEY` is required to create a serializer; without one, session opening falls back to a null session. (`src/flask/sessions.py:288-318`, `src/flask/sessions.py:320-332`.) Flask declares `itsdangerous>=2.1.2` as a dependency (`pyproject.toml:26`); the exact signing and timestamp-validation behavior is implemented by that dependency and is not independently established by this snapshot.
+
+On save, Flask reads the configured cookie attributes and passes them to Werkzeug’s response `set_cookie` / `delete_cookie`. It emits a cookie when the session is nonempty and should be set (modified, or permanent with refresh enabled); permanent session expiry is derived from the configured lifetime. (`src/flask/sessions.py:237-251`, `src/flask/sessions.py:334-379`.)
+
+## Relevant code
+
+- `src/flask/app.py:176-192` defines the session-cookie and session-lifetime defaults.
+- `src/flask/app.py:212-216` selects `SecureCookieSessionInterface` as the default interface. Applications can replace it by assigning `app.session_interface`, as documented in `src/flask/sessions.py:112-137`.
+- `src/flask/sessions.py:187-225` maps config values to domain, path, `HttpOnly`, `Secure`, and `SameSite` attributes. `src/flask/sessions.py:307-332` constructs the timed serializer and loads cookies; `src/flask/sessions.py:334-379` applies attributes when setting or deleting cookies.
+- `src/flask/sessions.py:9-13` imports `itsdangerous` and Werkzeug, and `pyproject.toml:26` declares the `itsdangerous` dependency.
+
+## Suggested change locations
+
+For the assumed goal of secure transport by default, change `SESSION_COOKIE_SECURE` in `src/flask/app.py:186-191`, keeping in mind that HTTPS-only cookies will not be sent over HTTP. If the goal includes cross-site request protection, choose an explicit `SESSION_COOKIE_SAMESITE` default there as a separate compatibility decision: the accessor simply passes that value through (`src/flask/sessions.py:220-225`, `src/flask/sessions.py:367-378`). Preserve the existing config accessors so deployments can still override the policy.
+
+If the ticket instead means stronger signing, the likely change point is `SecureCookieSessionInterface.digest_method` / `key_derivation` (`src/flask/sessions.py:293-304`), but that is a distinct change with compatibility implications for existing signed cookies. If the desired property is confidentiality, changing cookie flags or the digest is insufficient; the current code serializes session data and signs it rather than encrypting it (`src/flask/sessions.py:307-318`, `src/flask/sessions.py:367-369`).
+
+## Open questions and limits
+
+The ticket does not identify a threat model or define compatibility requirements. In particular, it does not say whether to require HTTPS, set a SameSite policy, alter signing, or combine these. The recommendation above assumes secure transport is the primary concern; a SameSite choice and any digest migration should be confirmed against supported application deployments and existing sessions. Flask delegates cookie header handling to Werkzeug and signing details to `itsdangerous`; those libraries’ internal behavior is outside the evidence in this snapshot.
+
+---
+status=complete  stop_reason=finish
+model calls=9  tool calls=8  tokens in/out=46792/1467  cost=$0.0022  time=17.43s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  pyproject.toml:26-26
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/pyproject.toml#L26
+  src/flask/app.py:172-198
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L172
+  src/flask/app.py:186-186
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L186
+  src/flask/app.py:187-187
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L187
+  src/flask/app.py:188-188
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L188
+  src/flask/app.py:189-189
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L189
+  src/flask/app.py:190-190
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L190
+  src/flask/app.py:191-191
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L191
+  src/flask/app.py:207-220
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L207
+  src/flask/app.py:216-216
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L216
+  src/flask/app.py:1283-1283
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1283
+  src/flask/app.py:1284-1284
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1284
+  src/flask/sessions.py:1-200
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L1
+  src/flask/sessions.py:184-184
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L184
+  src/flask/sessions.py:185-185
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L185
+  src/flask/sessions.py:192-192
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L192
+  src/flask/sessions.py:197-197
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L197
+  src/flask/sessions.py:199-379
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L199
+  src/flask/sessions.py:201-201
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L201
+  src/flask/sessions.py:205-205
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L205
+  src/flask/sessions.py:209-209
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L209
+  src/flask/sessions.py:212-212
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L212
+  src/flask/sessions.py:216-216
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L216
+  src/flask/sessions.py:218-218
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L218
+  src/flask/sessions.py:223-223
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L223
+  src/flask/sessions.py:225-225
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sessions.py#L225
+  tests/test_basic.py:293-293
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L293
+  tests/test_basic.py:294-294
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L294
+  tests/test_basic.py:295-295
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L295
+  tests/test_basic.py:296-296
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L296
+  tests/test_basic.py:297-297
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L297
+  tests/test_basic.py:335-335
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L335
+  tests/test_basic.py:340-340
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L340
+  tests/test_basic.py:345-345
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L345
+  tests/test_basic.py:350-350
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L350
+  tests/test_basic.py:446-446
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L446
+trace: /home/masha1313/review/m4-claude-review/traces/FT04_ambiguous_agent.jsonl

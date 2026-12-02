@@ -1,0 +1,22 @@
+Investigating /home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests with agent. Press Ctrl-C to cancel.
+Snapshot: requests@0e322af
+[budget] spent=$0.044767 reserved=$1.062288 available=$198.892945 / $200 (local ledger)
+[budget] spent=$0.044881 reserved=$1.593432 available=$198.361687 / $200 (local ledger)
+Step 1: search (ok), 3 new source lines
+[budget] spent=$0.044881 reserved=$1.593432 available=$198.361687 / $200 (local ledger)
+[budget] spent=$0.045701 reserved=$1.593432 available=$198.360867 / $200 (local ledger)
+Step 2: read_lines (ok), 168 new source lines
+[budget] spent=$0.045701 reserved=$1.593432 available=$198.360867 / $200 (local ledger)
+[budget] spent=$0.046371 reserved=$1.593432 available=$198.360197 / $200 (local ledger)
+Step 3: search (ok), 2 new source lines
+[budget] spent=$0.046371 reserved=$1.593432 available=$198.360197 / $200 (local ledger)
+[budget] spent=$0.046641 reserved=$1.593432 available=$198.359927 / $200 (local ledger)
+Step 4: read_lines (ok), 40 new source lines
+[budget] spent=$0.046641 reserved=$1.593432 available=$198.359927 / $200 (local ledger)
+[budget] spent=$0.047076 reserved=$1.593432 available=$198.359492 / $200 (local ledger)
+Step 5: search (ok), 1 new source lines
+[budget] spent=$0.047076 reserved=$1.593432 available=$198.359492 / $200 (local ledger)
+[budget] spent=$0.047326 reserved=$1.327860 available=$198.624814 / $200 (local ledger)
+Step 6: read_lines (ok), 32 new source lines
+[budget] spent=$0.047326 reserved=$1.327860 available=$198.624814 / $200 (local ledger)
+[budget] spent=$0.048475 reserved=$1.593432 available=$198.358093 / $200 (local ledger)

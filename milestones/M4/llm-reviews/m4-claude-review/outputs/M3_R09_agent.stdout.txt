@@ -1,0 +1,108 @@
+## Current behavior
+
+The public `Session.request()` API defaults `timeout` to `None`; that value is passed into `Session.send()` unchanged, because the environment-settings merge does not include timeout. Thus Requests has no environment-based timeout setting in this path today. [src/requests/sessions.py:500-518] [src/requests/sessions.py:577-590] [src/requests/sessions.py:750-779]
+
+The adapter converts a scalar timeout into both urllib3 connect and read timeouts, or unpacks a tuple into separate connect/read values. When passed `None`, it constructs the urllib3 timeout object with both values `None`; the precise runtime semantics of that are delegated to urllib3, a dependency outside the snapshot. [src/requests/adapters.py:652-677]
+
+Environment settings are currently conditional on `Session.trust_env` (default `True`): the merge function handles proxies and CA bundle variables (`REQUESTS_CA_BUNDLE` / `CURL_CA_BUNDLE`), then merges session values for proxies, stream, verify, and cert. It does not inspect an environment timeout. [src/requests/sessions.py:436-439] [src/requests/sessions.py:750-779]
+
+## Relevant code
+
+- `Session.request()` is the central API path: timeout is an explicit argument with default `None`; it is placed in `send_kwargs`, while `merge_environment_settings()` contributes the other settings. [src/requests/sessions.py:500-518] [src/requests/sessions.py:577-590]
+- `Session.merge_environment_settings()` is the existing environment-configuration integration point; `trust_env` gates environment handling, and its returned settings are merged into send kwargs. [src/requests/sessions.py:750-779] [src/requests/sessions.py:577-590]
+- `HTTPAdapter.send()` turns the value into urllib3’s timeout object and passes it to `conn.urlopen()`. [src/requests/adapters.py:652-677]
+
+## Suggested change locations
+
+A plausible place for environment fallback is `Session.request()` or `merge_environment_settings()`: define the precedence between an explicitly supplied timeout and the environment value, and preserve the current default when neither is provided. If it is added to the merge function, its signature and returned settings would need to account for timeout, and `Session.request()` would need to pass that result to `send()`; currently timeout is deliberately outside that merge. Keep `trust_env` behavior consistent with the existing environment settings unless the intended policy says otherwise. [src/requests/sessions.py:577-590] [src/requests/sessions.py:750-779]
+
+Parsing/validation should be aligned with the supported timeout shapes (scalar or `(connect, read)` tuple), since the adapter accepts those forms and reports an invalid tuple shape. [src/requests/sessions.py:538-541] [src/requests/adapters.py:652-664]
+
+## Open questions and limits
+
+The ticket does not specify the environment variable name, accepted textual formats (including tuple representation), or precedence when callers explicitly pass `timeout=None`. Those choices change the implementation and should be settled before coding. The snapshot also does not include urllib3’s implementation, so it does not establish the exact low-level meaning of a `None` timeout. [src/requests/sessions.py:538-541] [src/requests/adapters.py:652-677]
+
+---
+status=complete  stop_reason=finish
+model calls=10  tool calls=9  tokens in/out=41858/1191  cost=$0.0019  time=15.24s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/requests/__init__.py:167-167
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L167
+  src/requests/__init__.py:171-171
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L171
+  src/requests/__init__.py:173-173
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/__init__.py#L173
+  src/requests/adapters.py:14-14
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L14
+  src/requests/adapters.py:24-24
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L24
+  src/requests/adapters.py:27-27
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L27
+  src/requests/adapters.py:37-37
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L37
+  src/requests/adapters.py:43-43
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L43
+  src/requests/adapters.py:74-74
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L74
+  src/requests/adapters.py:144-144
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L144
+  src/requests/adapters.py:150-150
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L150
+  src/requests/adapters.py:151-151
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L151
+  src/requests/adapters.py:152-152
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L152
+  src/requests/adapters.py:153-153
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L153
+  src/requests/adapters.py:179-179
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L179
+  src/requests/adapters.py:614-614
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L614
+  src/requests/adapters.py:620-620
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L620
+  src/requests/adapters.py:621-621
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L621
+  src/requests/adapters.py:622-622
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L622
+  src/requests/adapters.py:623-623
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L623
+  src/requests/adapters.py:630-680
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L630
+  src/requests/adapters.py:644-644
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L644
+  src/requests/adapters.py:652-652
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L652
+  src/requests/adapters.py:654-654
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L654
+  src/requests/adapters.py:655-655
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L655
+  src/requests/adapters.py:658-658
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L658
+  src/requests/adapters.py:659-659
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L659
+  src/requests/adapters.py:661-661
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L661
+  src/requests/adapters.py:664-664
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L664
+  src/requests/adapters.py:677-677
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L677
+  src/requests/adapters.py:685-685
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L685
+  src/requests/sessions.py:155-180
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L155
+  src/requests/sessions.py:164-164
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L164
+  src/requests/sessions.py:390-465
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L390
+  src/requests/sessions.py:470-565
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L470
+  src/requests/sessions.py:510-510
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L510
+  src/requests/sessions.py:562-635
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L562
+  src/requests/sessions.py:735-795
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L735
+  src/requests/sessions.py:750-750
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L750
+trace: /home/masha1313/review/m4-claude-review/traces/M3_R09_agent.jsonl

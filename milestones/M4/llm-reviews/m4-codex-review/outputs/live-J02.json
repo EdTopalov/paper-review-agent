@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "a",
+      "covered": false,
+      "note": "Does not explain the redirect loop, target lookup, or copying and re-sending the prepared request."
+    },
+    {
+      "id": "b",
+      "covered": false,
+      "note": "Incorrectly says 302 preserves POST; requests changes it to GET unless the method is HEAD."
+    },
+    {
+      "id": "c",
+      "covered": false,
+      "note": "Incorrectly says the body is unchanged; the cited lines clear the body and remove entity headers for redirects other than 307/308."
+    },
+    {
+      "id": "d",
+      "covered": false,
+      "note": "Does not mention allow_redirects or its default."
+    }
+  ],
+  "recommendation": 0,
+  "critical_error": true,
+  "claims_total": 2,
+  "claims_unsupported": 2,
+  "comment": "The answer gives the opposite of the relevant behavior and would materially mislead the developer. Its body-preservation claim is directly contradicted by its own citation.",
+  "coverage": 0.0,
+  "grounded_claim_precision": 0.0,
+  "judge_cost_usd": 0.003632,
+  "judge_model": "gpt-6.1-sol",
+  "reserved_usd": 0,
+  "uncertain_reservations": []
+}

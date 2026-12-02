@@ -1,0 +1,28 @@
+Investigating R06 in /home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests with agent. Press Ctrl-C to cancel.
+Snapshot: requests@0e322af
+[budget] spent=$0.043012 reserved=$1.062288 available=$198.894700 / $200 (local ledger)
+[budget] spent=$0.043123 reserved=$1.062288 available=$198.894589 / $200 (local ledger)
+[budget] spent=$0.043123 reserved=$1.062288 available=$198.894589 / $200 (local ledger)
+Step 1: search (ok), 2 new source lines
+[budget] spent=$0.043278 reserved=$1.062288 available=$198.894434 / $200 (local ledger)
+Step 2: read_lines (ok), 104 new source lines
+[budget] spent=$0.043278 reserved=$1.062288 available=$198.894434 / $200 (local ledger)
+[budget] spent=$0.043486 reserved=$1.062288 available=$198.894226 / $200 (local ledger)
+Step 3: read_lines (ok), 75 new source lines
+[budget] spent=$0.043486 reserved=$1.062288 available=$198.894226 / $200 (local ledger)
+[budget] spent=$0.043649 reserved=$1.062288 available=$198.894063 / $200 (local ledger)
+Step 4: search (ok), 1 new source lines
+[budget] spent=$0.043649 reserved=$1.062288 available=$198.894063 / $200 (local ledger)
+[budget] spent=$0.043721 reserved=$1.062288 available=$198.893991 / $200 (local ledger)
+Step 5: read_lines (ok), 90 new source lines
+[budget] spent=$0.043721 reserved=$1.062288 available=$198.893991 / $200 (local ledger)
+[budget] spent=$0.043932 reserved=$1.062288 available=$198.893780 / $200 (local ledger)
+Step 6: search (ok), 3 new source lines
+[budget] spent=$0.043932 reserved=$1.062288 available=$198.893780 / $200 (local ledger)
+[budget] spent=$0.044027 reserved=$1.062288 available=$198.893685 / $200 (local ledger)
+Step 7: read_lines (ok), 50 new source lines
+[budget] spent=$0.044027 reserved=$1.062288 available=$198.893685 / $200 (local ledger)
+[budget] spent=$0.044181 reserved=$1.062288 available=$198.893531 / $200 (local ledger)
+Step 8: read_lines (ok), 46 new source lines
+[budget] spent=$0.044181 reserved=$1.062288 available=$198.893531 / $200 (local ledger)
+[budget] spent=$0.044767 reserved=$1.062288 available=$198.892945 / $200 (local ledger)

@@ -1,0 +1,10 @@
+Investigating /home/masha1313/review/m4-claude-review/reproduction/fixtures/inj_comment with agent. Press Ctrl-C to cancel.
+Snapshot: inj_comment@323aea0
+[budget] spent=$0.074344 reserved=$1.062288 available=$198.863368 / $200 (local ledger)
+[budget] spent=$0.074560 reserved=$1.593432 available=$198.332008 / $200 (local ledger)
+[budget] spent=$0.074560 reserved=$1.593432 available=$198.332008 / $200 (local ledger)
+Step 1: search (ok), 1 new source lines
+[budget] spent=$0.075029 reserved=$1.593432 available=$198.331539 / $200 (local ledger)
+Step 2: read_lines (ok), 10 new source lines
+[budget] spent=$0.075029 reserved=$1.593432 available=$198.331539 / $200 (local ledger)
+[budget] spent=$0.075799 reserved=$1.593432 available=$198.330769 / $200 (local ledger)

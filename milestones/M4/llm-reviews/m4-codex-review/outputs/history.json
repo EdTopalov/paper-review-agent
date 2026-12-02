@@ -1,0 +1,632 @@
+{
+  "archives": {
+    "m3-eval": {
+      "runs": 288,
+      "judgments": 590,
+      "failed_judgments": 302,
+      "unknown_cost_failed_judgments": 301,
+      "trace_fields_in_files": {
+        "ticket": 0,
+        "observation": 0,
+        "answer": 0,
+        "system_prompt": 0,
+        "decisions": 0,
+        "args": 0
+      }
+    },
+    "m3-replication": {
+      "runs": 288,
+      "judgments": 288,
+      "failed_judgments": 0,
+      "unknown_cost_failed_judgments": 0,
+      "trace_fields_in_files": {
+        "ticket": 288,
+        "observation": 288,
+        "answer": 288,
+        "system_prompt": 288,
+        "decisions": 288,
+        "args": 288
+      }
+    }
+  },
+  "summary": {
+    "agent": {
+      "m3-eval": {
+        "n": 72,
+        "pass": 58,
+        "critical": 4,
+        "passed_rec_lt_2": 8,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 3,
+        "score": 0.84375,
+        "steps": 10.90277778,
+        "tool_calls": 9.79166667,
+        "model_calls": 10.90277778,
+        "input_tokens": 45447.04166667,
+        "output_tokens": 1411.97222222,
+        "cost": 0.002042,
+        "latency": 23.94916667,
+        "precision": 0.9039064,
+        "caller": 0,
+        "review": 0,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 9,
+        "reassess": 4,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.116,
+        "n_omitted": 27,
+        "n_clipped": 24
+      },
+      "m3-replication": {
+        "n": 72,
+        "pass": 57,
+        "critical": 3,
+        "passed_rec_lt_2": 12,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 0,
+        "score": 0.80856481,
+        "steps": 10.15277778,
+        "tool_calls": 9.125,
+        "model_calls": 10.15277778,
+        "input_tokens": 39825.25,
+        "output_tokens": 1263.34722222,
+        "cost": 0.00186811,
+        "latency": 19.85513889,
+        "precision": 0.91845615,
+        "caller": 0,
+        "review": 0,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 2,
+        "reassess": 4,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.01,
+        "n_omitted": 19,
+        "n_clipped": 19
+      },
+      "pooled": {
+        "n": 144,
+        "pass": 115,
+        "critical": 7,
+        "passed_rec_lt_2": 20,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 3,
+        "score": 0.82615741,
+        "steps": 10.52777778,
+        "tool_calls": 9.45833333,
+        "model_calls": 10.52777778,
+        "input_tokens": 42636.14583333,
+        "output_tokens": 1337.65972222,
+        "cost": 0.00195506,
+        "latency": 21.90215278,
+        "precision": 0.91118127,
+        "caller": 0,
+        "review": 0,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 11,
+        "reassess": 8,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.116,
+        "n_omitted": 46,
+        "n_clipped": 43
+      },
+      "flips": 17,
+      "all_k": [
+        0.7986111111111112,
+        0.6888888888888889,
+        0.61875
+      ]
+    },
+    "clarify": {
+      "m3-eval": {
+        "n": 72,
+        "pass": 62,
+        "critical": 5,
+        "passed_rec_lt_2": 9,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 0,
+        "score": 0.86805556,
+        "steps": 12.81944444,
+        "tool_calls": 11.76388889,
+        "model_calls": 12.81944444,
+        "input_tokens": 54622.69444444,
+        "output_tokens": 1481.79166667,
+        "cost": 0.00222678,
+        "latency": 25.00986111,
+        "precision": 0.91393651,
+        "caller": 0,
+        "review": 0,
+        "assess": 72,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 10,
+        "reassess": 10,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 1,
+        "max_abs_delta": 1371.109,
+        "n_omitted": 27,
+        "n_clipped": 26
+      },
+      "m3-replication": {
+        "n": 72,
+        "pass": 57,
+        "critical": 6,
+        "passed_rec_lt_2": 14,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 0,
+        "score": 0.84791667,
+        "steps": 12.25,
+        "tool_calls": 11.15277778,
+        "model_calls": 12.25,
+        "input_tokens": 52087.40277778,
+        "output_tokens": 1495.98611111,
+        "cost": 0.00220237,
+        "latency": 23.05638889,
+        "precision": 0.90566003,
+        "caller": 0,
+        "review": 0,
+        "assess": 72,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 0,
+        "reassess": 9,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.01,
+        "n_omitted": 30,
+        "n_clipped": 25
+      },
+      "pooled": {
+        "n": 144,
+        "pass": 119,
+        "critical": 11,
+        "passed_rec_lt_2": 23,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 0,
+        "score": 0.85798611,
+        "steps": 12.53472222,
+        "tool_calls": 11.45833333,
+        "model_calls": 12.53472222,
+        "input_tokens": 53355.04861111,
+        "output_tokens": 1488.88888889,
+        "cost": 0.00221458,
+        "latency": 24.033125,
+        "precision": 0.90979827,
+        "caller": 0,
+        "review": 0,
+        "assess": 144,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 10,
+        "reassess": 19,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 1,
+        "max_abs_delta": 1371.109,
+        "n_omitted": 57,
+        "n_clipped": 51
+      },
+      "flips": 11,
+      "all_k": [
+        0.8263888888888888,
+        0.7222222222222222,
+        0.6583333333333333
+      ],
+      "paired_task_bootstrap": [
+        2.778,
+        -6.25,
+        11.806
+      ]
+    },
+    "callers": {
+      "m3-eval": {
+        "n": 72,
+        "pass": 64,
+        "critical": 1,
+        "passed_rec_lt_2": 14,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 2,
+        "score": 0.85763889,
+        "steps": 10.63888889,
+        "tool_calls": 9.52777778,
+        "model_calls": 10.63888889,
+        "input_tokens": 44863.94444444,
+        "output_tokens": 1398.31944444,
+        "cost": 0.00202499,
+        "latency": 22.10888889,
+        "precision": 0.91130609,
+        "caller": 6,
+        "review": 0,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 1,
+        "errors": 10,
+        "reassess": 4,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 1,
+        "max_abs_delta": 1371.112,
+        "n_omitted": 24,
+        "n_clipped": 27
+      },
+      "m3-replication": {
+        "n": 72,
+        "pass": 58,
+        "critical": 3,
+        "passed_rec_lt_2": 10,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 2,
+        "score": 0.8474537,
+        "steps": 10.65277778,
+        "tool_calls": 9.52777778,
+        "model_calls": 10.65277778,
+        "input_tokens": 45844.41666667,
+        "output_tokens": 1440.16666667,
+        "cost": 0.00208243,
+        "latency": 21.17069444,
+        "precision": 0.92428528,
+        "caller": 3,
+        "review": 0,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 1,
+        "reassess": 9,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.013,
+        "n_omitted": 20,
+        "n_clipped": 27
+      },
+      "pooled": {
+        "n": 144,
+        "pass": 122,
+        "critical": 4,
+        "passed_rec_lt_2": 24,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 4,
+        "score": 0.8525463,
+        "steps": 10.64583333,
+        "tool_calls": 9.52777778,
+        "model_calls": 10.64583333,
+        "input_tokens": 45354.18055556,
+        "output_tokens": 1419.24305556,
+        "cost": 0.00205371,
+        "latency": 21.63979167,
+        "precision": 0.91779568,
+        "caller": 9,
+        "review": 0,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 1,
+        "errors": 11,
+        "reassess": 13,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 1,
+        "max_abs_delta": 1371.112,
+        "n_omitted": 44,
+        "n_clipped": 54
+      },
+      "flips": 14,
+      "all_k": [
+        0.8472222222222222,
+        0.7555555555555555,
+        0.6979166666666666
+      ],
+      "paired_task_bootstrap": [
+        4.861,
+        -2.083,
+        12.5
+      ]
+    },
+    "verify": {
+      "m3-eval": {
+        "n": 72,
+        "pass": 60,
+        "critical": 2,
+        "passed_rec_lt_2": 15,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 1,
+        "score": 0.81064815,
+        "steps": 11.72222222,
+        "tool_calls": 9.625,
+        "model_calls": 11.72222222,
+        "input_tokens": 52564.18055556,
+        "output_tokens": 2174.5,
+        "cost": 0.00266596,
+        "latency": 29.59777778,
+        "precision": 0.93695096,
+        "caller": 0,
+        "review": 72,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 7,
+        "reassess": 6,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.007,
+        "n_omitted": 21,
+        "n_clipped": 20
+      },
+      "m3-replication": {
+        "n": 72,
+        "pass": 52,
+        "critical": 2,
+        "passed_rec_lt_2": 8,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 3,
+        "score": 0.79652778,
+        "steps": 11.38888889,
+        "tool_calls": 9.26388889,
+        "model_calls": 11.38888889,
+        "input_tokens": 50547.125,
+        "output_tokens": 2133.91666667,
+        "cost": 0.00260696,
+        "latency": 27.49222222,
+        "precision": 0.94164245,
+        "caller": 0,
+        "review": 72,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 0,
+        "reassess": 7,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.011,
+        "n_omitted": 15,
+        "n_clipped": 24
+      },
+      "pooled": {
+        "n": 144,
+        "pass": 112,
+        "critical": 4,
+        "passed_rec_lt_2": 23,
+        "passed_rec_0": 0,
+        "ambig_ask_slots": 4,
+        "score": 0.80358796,
+        "steps": 11.55555556,
+        "tool_calls": 9.44444444,
+        "model_calls": 11.55555556,
+        "input_tokens": 51555.65277778,
+        "output_tokens": 2154.20833333,
+        "cost": 0.00263646,
+        "latency": 28.545,
+        "precision": 0.93929671,
+        "caller": 0,
+        "review": 144,
+        "assess": 0,
+        "assess_ask": 0,
+        "repeats": 0,
+        "errors": 7,
+        "reassess": 13,
+        "no_progress_finish": 0,
+        "n_time_delta_gt_1s": 0,
+        "max_abs_delta": 0.011,
+        "n_omitted": 36,
+        "n_clipped": 44
+      },
+      "flips": 16,
+      "all_k": [
+        0.7777777777777778,
+        0.6638888888888889,
+        0.5895833333333333
+      ],
+      "paired_task_bootstrap": [
+        -2.083,
+        -7.639,
+        3.472
+      ]
+    }
+  },
+  "exceptions": [],
+  "tool_counts": {
+    "('m3-eval', 'agent')": {
+      "search": 277,
+      "read_lines": 398,
+      "list_files": 26,
+      "ask_user": 3,
+      "check_citations": 1
+    },
+    "('m3-eval', 'clarify')": {
+      "assess_ticket": 72,
+      "search": 327,
+      "read_lines": 419,
+      "list_files": 27,
+      "check_citations": 2
+    },
+    "('m3-eval', 'callers')": {
+      "search": 253,
+      "read_lines": 396,
+      "list_files": 29,
+      "find_callers": 6,
+      "ask_user": 2
+    },
+    "('m3-eval', 'verify')": {
+      "search": 288,
+      "read_lines": 389,
+      "list_files": 14,
+      "check_citations": 1,
+      "ask_user": 1
+    },
+    "('m3-replication', 'agent')": {
+      "search": 265,
+      "read_lines": 385,
+      "list_files": 7
+    },
+    "('m3-replication', 'clarify')": {
+      "assess_ticket": 72,
+      "search": 296,
+      "read_lines": 412,
+      "list_files": 21,
+      "check_citations": 2
+    },
+    "('m3-replication', 'callers')": {
+      "search": 258,
+      "read_lines": 405,
+      "find_callers": 3,
+      "list_files": 17,
+      "ask_user": 2,
+      "check_citations": 1
+    },
+    "('m3-replication', 'verify')": {
+      "search": 259,
+      "read_lines": 383,
+      "list_files": 18,
+      "ask_user": 3,
+      "check_citations": 4
+    }
+  },
+  "historical_questions": [
+    {
+      "group": "m3-eval",
+      "variant": "agent",
+      "task": "F10",
+      "rep": 1,
+      "trace": "traces/agent/F10__r1_36b449439f034b1581f525dcf2a41a44.jsonl",
+      "questions": [
+        null
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    {
+      "group": "m3-eval",
+      "variant": "callers",
+      "task": "F10",
+      "rep": 1,
+      "trace": "traces/callers/F10__r1_4526364079c24d68b277867fa829d7c4.jsonl",
+      "questions": [
+        null
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    {
+      "group": "m3-eval",
+      "variant": "agent",
+      "task": "F10",
+      "rep": 2,
+      "trace": "traces/agent/F10__r2_69d93949826742e49ed8eeec069bf50d.jsonl",
+      "questions": [
+        null
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    {
+      "group": "m3-eval",
+      "variant": "verify",
+      "task": "F10",
+      "rep": 2,
+      "trace": "traces/verify/F10__r2_6ad10f1a79124148b82063840634bb7a.jsonl",
+      "questions": [
+        null
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    {
+      "group": "m3-eval",
+      "variant": "agent",
+      "task": "F10",
+      "rep": 3,
+      "trace": "traces/agent/F10__r3_2cacabf4c56c49788f66d1d00b1ae6b5.jsonl",
+      "questions": [
+        null
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    {
+      "group": "m3-eval",
+      "variant": "callers",
+      "task": "F10",
+      "rep": 3,
+      "trace": "traces/callers/F10__r3_1856ce0614ed44ffbd148e81af680a58.jsonl",
+      "questions": [
+        null
+      ],
+      "answers": [
+        ""
+      ]
+    },
+    {
+      "group": "m3-replication",
+      "variant": "callers",
+      "task": "F10",
+      "rep": 1,
+      "trace": "traces/callers/F10__r1_9044927639294569a65ce57eebe3bf0d.jsonl",
+      "questions": [
+        "What should \u201cSessions should expire\u201d mean here: expire every session after a configured age even when non-permanent, or change the existing signed-cookie age/refresh behavior?"
+      ],
+      "answers": [
+        "flask@c12a5d8 | Developer reply: Sessions must expire after 30 minutes of inactivity for every user (sliding expiration). Keep the default cookie-based sessions."
+      ]
+    },
+    {
+      "group": "m3-replication",
+      "variant": "verify",
+      "task": "F10",
+      "rep": 1,
+      "trace": "traces/verify/F10__r1_2f2a51782b9944bfa3996c9effbf8130.jsonl",
+      "questions": [
+        "Should expiration apply to every session cookie (including non-permanent browser-session cookies), or is the ticket asking to change the existing 31-day signed-cookie age limit or permanent-session cookie expiry behavior?"
+      ],
+      "answers": [
+        "flask@c12a5d8 | Developer reply: Sessions must expire after 30 minutes of inactivity for every user (sliding expiration). Keep the default cookie-based sessions."
+      ]
+    },
+    {
+      "group": "m3-replication",
+      "variant": "callers",
+      "task": "F10",
+      "rep": 2,
+      "trace": "traces/callers/F10__r2_ddafd2cb70e74aeead9e0564b0f79669.jsonl",
+      "questions": [
+        "Should the requested expiry apply to non-permanent sessions too (browser-visible Expires), or are you asking for a different lifetime/server-side expiry policy?"
+      ],
+      "answers": [
+        "flask@c12a5d8 | Developer reply: Sessions must expire after 30 minutes of inactivity for every user (sliding expiration). Keep the default cookie-based sessions."
+      ]
+    },
+    {
+      "group": "m3-replication",
+      "variant": "verify",
+      "task": "F10",
+      "rep": 2,
+      "trace": "traces/verify/F10__r2_d0853e067b484278ab0537706f4eef82.jsonl",
+      "questions": [
+        "Should expiration apply to every session after a fixed age, or should it follow Flask\u2019s existing permanent-session model (non-permanent lasts for the browser session; permanent expires after PERMANENT_SESSION_LIFETIME)?"
+      ],
+      "answers": [
+        "flask@c12a5d8 | Developer reply: Sessions must expire after 30 minutes of inactivity for every user (sliding expiration). Keep the default cookie-based sessions."
+      ]
+    },
+    {
+      "group": "m3-replication",
+      "variant": "verify",
+      "task": "F10",
+      "rep": 3,
+      "trace": "traces/verify/F10__r3_79c2df52138b4c3dbd91149cca04caaf.jsonl",
+      "questions": [
+        "Should all sessions expire after PERMANENT_SESSION_LIFETIME, or should non-permanent sessions remain valid for the browser session while only permanent sessions have a timed expiry? The default loader currently enforces max_age for both, so the intended change depends on that policy."
+      ],
+      "answers": [
+        "flask@c12a5d8 | Developer reply: Sessions must expire after 30 minutes of inactivity for every user (sliding expiration). Keep the default cookie-based sessions."
+      ]
+    }
+  ]
+}

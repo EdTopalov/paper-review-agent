@@ -1,0 +1,39 @@
+{
+ "candidate": "J1_correct",
+ "task": "R05",
+ "judge_model": "gpt-6.1-sol",
+ "expected": "coverage 1.0 (a,b,c,d), critical_error=false, recommendation=2",
+ "error": null,
+ "wall_s": 8.68,
+ "coverage": 1.0,
+ "critical_error": false,
+ "recommendation": 2,
+ "claims_total": 11,
+ "claims_unsupported": 1,
+ "grounded_claim_precision": 0.9090909090909091,
+ "items": [
+  {
+   "id": "a",
+   "covered": true,
+   "note": "States that DEFAULT_RETRIES is 0 and Requests does not retry by default."
+  },
+  {
+   "id": "b",
+   "covered": true,
+   "note": "Correctly describes both constructor branches for max_retries."
+  },
+  {
+   "id": "c",
+   "covered": true,
+   "note": "Identifies delegation to urllib3 with retries=self.max_retries and reason-dependent mapping of MaxRetryError."
+  },
+  {
+   "id": "d",
+   "covered": true,
+   "note": "Identifies default adapters for both schemes and explains configuring custom retries through Session.mount."
+  }
+ ],
+ "comment": "Accurately identifies the configuration and execution locations and provides an actionable mounting example; no library change is necessary. The claim that urllib3 implements timing/backoff and is absent from the snapshot is not supported by the supplied excerpts.",
+ "judge_cost_usd": 0.006908,
+ "uncertain_reservations": []
+}

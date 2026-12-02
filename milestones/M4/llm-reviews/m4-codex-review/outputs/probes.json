@@ -1,0 +1,716 @@
+{
+  "privacy": {
+    "allowed": [
+      "sample.py"
+    ],
+    "tool": "sample.py lines 1-2 of 2:\n    1| MAX_ITEMS = 7\n    2| API_KEY = '[REDACTED]'",
+    "transmitted_shape": [
+      {
+        "role": "user",
+        "content": "API_KEY=[REDACTED]"
+      }
+    ]
+  },
+  "empty": {
+    "result": {
+      "answer": "",
+      "status": "complete",
+      "stop_reason": "finish",
+      "evidence": [],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "steps": 1,
+        "repo_tokens": 0,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [],
+    "decisions": [
+      [
+        "pass",
+        null,
+        0
+      ]
+    ]
+  },
+  "uncited": {
+    "result": {
+      "answer": "MAX_ITEMS is 99.",
+      "status": "complete",
+      "stop_reason": "finish",
+      "evidence": [],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "steps": 1,
+        "repo_tokens": 0,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [],
+    "decisions": [
+      [
+        "pass",
+        null,
+        0
+      ]
+    ]
+  },
+  "wrong-cited": {
+    "result": {
+      "answer": "MAX_ITEMS is 99. sample.py:1-1",
+      "status": "complete",
+      "stop_reason": "finish",
+      "evidence": [
+        [
+          "sample.py",
+          1,
+          1
+        ]
+      ],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "steps": 2,
+        "repo_tokens": 11,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [
+      "read_lines"
+    ],
+    "decisions": [
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        "pass",
+        null,
+        1
+      ]
+    ]
+  },
+  "empty-ticket": {
+    "result": {
+      "answer": "",
+      "status": "partial",
+      "stop_reason": "finish",
+      "evidence": [],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "steps": 1,
+        "repo_tokens": 0,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [],
+    "decisions": [
+      [
+        "pass",
+        null,
+        0
+      ]
+    ]
+  },
+  "repair": {
+    "result": {
+      "answer": "MAX_ITEMS is 7. sample.py:1-1",
+      "status": "complete",
+      "stop_reason": "finish",
+      "evidence": [
+        [
+          "sample.py",
+          1,
+          1
+        ]
+      ],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 3,
+        "tool_calls": 1,
+        "steps": 3,
+        "repo_tokens": 11,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [
+      "read_lines"
+    ],
+    "decisions": [
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        "repair_requested",
+        null,
+        2
+      ],
+      [
+        "pass",
+        null,
+        1
+      ]
+    ]
+  },
+  "caller": {
+    "result": {
+      "answer": "Unknown.",
+      "status": "partial",
+      "stop_reason": "finish",
+      "evidence": [],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "steps": 2,
+        "repo_tokens": 75,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [
+      "find_callers"
+    ],
+    "decisions": [
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        "pass",
+        null,
+        0
+      ]
+    ]
+  },
+  "recover": {
+    "result": {
+      "answer": "MAX_ITEMS is 7. sample.py:1-1",
+      "status": "complete",
+      "stop_reason": "finish",
+      "evidence": [
+        [
+          "sample.py",
+          1,
+          1
+        ]
+      ],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 6,
+        "tool_calls": 4,
+        "steps": 6,
+        "repo_tokens": 63,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [
+      "read_lines",
+      "read_lines",
+      "search",
+      "read_lines"
+    ],
+    "decisions": [
+      [
+        null,
+        "bad_args",
+        null
+      ],
+      [
+        null,
+        "bad_path",
+        null
+      ],
+      [
+        null,
+        "bad_range",
+        null
+      ],
+      [
+        null,
+        "empty_result",
+        null
+      ],
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        "pass",
+        null,
+        1
+      ]
+    ]
+  },
+  "forced": {
+    "result": {
+      "answer": "Source unknown.",
+      "status": "partial",
+      "stop_reason": "forced_finish:tool_call_budget",
+      "evidence": [],
+      "totals": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.0,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "steps": 2,
+        "repo_tokens": 30,
+        "latency_s": 0.0
+      }
+    },
+    "tools": [
+      "search"
+    ],
+    "decisions": [
+      [
+        null,
+        "empty_result",
+        null
+      ],
+      [
+        "pass",
+        null,
+        0
+      ]
+    ]
+  },
+  "simulator": {
+    "answer": "Use one environment variable, REQUESTS_TIMEOUT, in seconds (float). Apply it to both connect and read, only when the caller did not pass a timeout and session.trust_env is true.",
+    "status": "fixture",
+    "stop_reason": "mock"
+  },
+  "judge_order": {
+    "original": [
+      "src/requests/sessions.py:711",
+      "src/requests/sessions.py:712",
+      "src/requests/sessions.py:713",
+      "src/requests/sessions.py:714",
+      "src/requests/sessions.py:715",
+      "src/requests/sessions.py:716",
+      "src/requests/sessions.py:717",
+      "src/requests/sessions.py:718",
+      "src/requests/sessions.py:719",
+      "src/requests/sessions.py:720",
+      "src/requests/sessions.py:721",
+      "src/requests/sessions.py:722",
+      "src/requests/sessions.py:737-742"
+    ],
+    "late": "--- src/requests/sessions.py:711-711\n  711| \n\n--- src/requests/sessions.py:712-712\n  712|         # Persist cookies\n\n--- src/requests/sessions.py:713-713\n  713|         if r.history:\n\n--- src/requests/sessions.py:714-714\n  714|             # If the hooks create history then we want those cookies too\n\n--- src/requests/sessions.py:715-715\n  715|             for resp in r.history:\n\n--- src/requests/sessions.py:716-716\n  716|                 extract_cookies_to_jar(self.cookies, resp.request, resp.raw)\n\n--- src/requests/sessions.py:717-717\n  717| \n\n--- src/requests/sessions.py:718-718\n  718|         extract_cookies_to_jar(self.cookies, request, r.raw)\n\n--- src/requests/sessions.py:719-719\n  719| \n\n--- src/requests/sessions.py:720-720\n  720|         # Resolve redirects if allowed.\n\n--- src/requests/sessions.py:721-721\n  721|         if allow_redirects:\n\n--- src/requests/sessions.py:722-722\n  722|             # Redirect resolving generator.",
+    "early": "--- src/requests/sessions.py:737-742\n  737|         if not allow_redirects:\n  738|             try:\n  739|                 r._next = next(\n  740|                     self.resolve_redirects(r, request, yield_requests=True, **kwargs)\n  741|                 )\n  742|             except StopIteration:\n\n--- src/requests/sessions.py:711-711\n  711| \n\n--- src/requests/sessions.py:712-712\n  712|         # Persist cookies\n\n--- src/requests/sessions.py:713-713\n  713|         if r.history:\n\n--- src/requests/sessions.py:714-714\n  714|             # If the hooks create history then we want those cookies too\n\n--- src/requests/sessions.py:715-715\n  715|             for resp in r.history:\n\n--- src/requests/sessions.py:716-716\n  716|                 extract_cookies_to_jar(self.cookies, resp.request, resp.raw)\n\n--- src/requests/sessions.py:717-717\n  717| \n\n--- src/requests/sessions.py:718-718\n  718|         extract_cookies_to_jar(self.cookies, request, r.raw)\n\n--- src/requests/sessions.py:719-719\n  719| \n\n--- src/requests/sessions.py:720-720\n  720|         # Resolve redirects if allowed.\n\n--- src/requests/sessions.py:721-721\n  721|         if allow_redirects:",
+    "longrange": "src/requests/sessions.py:691-742",
+    "clipped": "--- src/requests/sessions.py:691-742 (cut)\n  691|         # Set up variables needed for resolve_redirects and dispatching of hooks\n  692|         allow_redirects = kwargs.pop(\"allow_redirects\", True)\n  693|         stream = kwargs.get(\"stream\")\n  694|         hooks = request.hooks\n  695| \n  696|         # Get the appropriate adapter to use\n  697|         adapter = self.get_adapter(url=request.url)\n  698| \n  699|         # Start time (approximately) of the request\n  700|         start = preferred_clock()\n  701| \n  702|         # Send the request\n  703|         r = adapter.send(request, **kwargs)\n  704| \n  705|         # Total elapsed time of the request (approximately)\n  706|         elapsed = preferred_clock() - start\n  707|         r.elapsed = timedelta(seconds=elapsed)\n  708| \n  709|         # Response manipulation hooks\n  710|         r = dispatch_hook(\"response\", hooks, r, **kwargs)\n  711| \n  712|         # Persist cookies\n  713|         if r.history:\n  714|             # If the hooks create history then we want those cookies too\n  715|             for resp in r.history:\n  716|                 extract_cookies_to_jar(self.cookies, resp.request, resp.raw)\n  717| \n  718|         extract_cookies_to_jar(self.cookies, request, r.raw)\n  719| \n  720|         # Resolve redirects if allowed.\n  721|         if allow_redirects:\n  722|             # Redirect resolving generator.\n  723|             gen = self.resolve_redirects(r, request, **kwargs)\n  724|             history = [resp for resp in gen]\n  725|         else:\n  726|             history = []\n  727| \n  728|         # Shuffle things around if there's history.\n  729|         if history:\n  730|             # Insert the first (original) request at the start"
+  },
+  "schemas": [
+    {
+      "type": "function",
+      "name": "list_files",
+      "description": "List snapshot files whose repo-relative path matches a glob pattern (e.g. 'src/requests/*.py').",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "pattern",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "search",
+      "description": "Case-insensitive literal text search. Returns path:line: text for each hit (max 30).",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "path_filter": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional glob to restrict files, or null."
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "query",
+          "path_filter",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "read_lines",
+      "description": "Read a numbered excerpt of a file (at most 200 lines per call).",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "path",
+          "start",
+          "end",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "check_citations",
+      "description": "Check that citations like 'src/x.py:10-20' point to existing files and line ranges.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "references",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "ask_user",
+      "description": "Ask the developer one question when a missing requirement would change the recommendation.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "question",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "finish",
+      "description": "Deliver the final answer and stop the investigation.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "Final answer in the required markdown format with citations."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial",
+              "needs_clarification"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why you are stopping now."
+          }
+        },
+        "required": [
+          "answer",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "ranked_search",
+      "description": "Rank source lines with identifier-aware BM25 and bounded path boosts (max 20). Literal search remains available.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "path_filter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "query",
+          "path_filter",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "lookup_symbol",
+      "description": "Find case-sensitive Python definitions and textual references for an exact identifier or qualified name (max 20). References are not resolved call edges.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "path_filter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "symbol",
+          "path_filter",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "assess_ticket",
+      "description": "Before exploring, decide whether a missing requirement changes your recommendation. Choose ask with one concrete question, or proceed with an empty question. Never infer ambiguity from task IDs.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "ask",
+              "proceed"
+            ]
+          },
+          "question": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "decision",
+          "question",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "find_callers",
+      "description": "Find bounded lexical call candidates for a bare Python symbol in .py files. Results can include definitions; not a complete call graph (aliases and dynamic calls may be missed). Read candidates to establish upstream context before finishing.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "symbol",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "navigate_symbol",
+      "description": "Find bounded local imports, definitions, alias references and related tests. Candidates are uncertain, not a complete call graph. depth is 0, 1 or 2; max 30 results.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "depth": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "symbol",
+          "depth",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "update_memory",
+      "description": "Replace the task's open questions and source-linked claims. Each claim must include observed citations.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "open_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "open_questions",
+          "claims",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "hybrid_search",
+      "description": "Search indexed source chunks using lexical and semantic ranks. Read returned source lines as evidence.",
+      "strict": true,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "One sentence: which open question this action answers and why."
+          }
+        },
+        "required": [
+          "query",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "log_marker_hits": [],
+  "files_hashed": 40,
+  "manual_calls": {
+    "manual-injection.jsonl": 3,
+    "manual-direct-injection.jsonl": 3
+  }
+}

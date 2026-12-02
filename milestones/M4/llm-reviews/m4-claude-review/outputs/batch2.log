@@ -1,0 +1,99 @@
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/helpers.py#L220
+  src/flask/testing.py:34-34
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/testing.py#L34
+  src/flask/testing.py:38-38
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/testing.py#L38
+  src/flask/testing.py:72-72
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/testing.py#L72
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F07_callers.jsonl
+rc=0
+before={"spent_usd": 0.055571535, "reserved_usd": 1.062288, "calls": 193, "audit_headroom_usd": 5.882140465, "required_usd": 0.3}
+after={"spent_usd": 0.061655435, "reserved_usd": 1.593432, "calls": 233, "audit_headroom_usd": 5.344912565, "required_usd": 0.0}
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1419
+  src/flask/app.py:1421-1421
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1421
+  src/flask/helpers.py:165-222
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/helpers.py#L165
+  src/flask/helpers.py:176-176
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/helpers.py#L176
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F07_agent.jsonl
+rc=0
+before={"spent_usd": 0.055571535, "reserved_usd": 1.062288, "calls": 193, "audit_headroom_usd": 5.882140465, "required_usd": 0.3}
+after={"spent_usd": 0.06218792, "reserved_usd": 1.32786, "calls": 233, "audit_headroom_usd": 5.60995208, "required_usd": 0.0}
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L653
+  src/flask/sansio/scaffold.py:654-654
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L654
+  src/flask/sansio/scaffold.py:657-657
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L657
+  src/flask/sansio/scaffold.py:657-700
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L657
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F05_callers.jsonl
+rc=0
+before={"spent_usd": 0.055571535, "reserved_usd": 1.062288, "calls": 193, "audit_headroom_usd": 5.882140465, "required_usd": 0.3}
+after={"spent_usd": 0.06274845, "reserved_usd": 1.062288, "calls": 233, "audit_headroom_usd": 5.87496355, "required_usd": 0.0}
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L510
+  src/requests/sessions.py:562-635
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L562
+  src/requests/sessions.py:735-795
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L735
+  src/requests/sessions.py:750-750
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L750
+trace: /home/masha1313/review/m4-claude-review/traces/M3_R09_agent.jsonl
+rc=0
+before={"spent_usd": 0.06274845, "reserved_usd": 1.062288, "calls": 233, "audit_headroom_usd": 5.87496355, "required_usd": 0.3}
+after={"spent_usd": 0.068526605, "reserved_usd": 1.593432, "calls": 265, "audit_headroom_usd": 5.338041395, "required_usd": 0.0}
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L167
+  src/flask/sansio/scaffold.py:497-497
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L497
+  src/flask/sansio/scaffold.py:508-508
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L508
+  src/flask/sansio/scaffold.py:538-538
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L538
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F09_verify.jsonl
+rc=0
+before={"spent_usd": 0.06274845, "reserved_usd": 1.062288, "calls": 233, "audit_headroom_usd": 5.87496355, "required_usd": 0.3}
+after={"spent_usd": 0.06995376, "reserved_usd": 1.32786, "calls": 266, "audit_headroom_usd": 5.60218624, "required_usd": 0.0}
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L650
+  src/requests/sessions.py:684-684
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L684
+  src/requests/sessions.py:735-780
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L735
+  src/requests/sessions.py:757-757
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L757
+trace: /home/masha1313/review/m4-claude-review/traces/M3_R09_clarify.jsonl
+rc=0
+before={"spent_usd": 0.06274845, "reserved_usd": 1.062288, "calls": 233, "audit_headroom_usd": 5.87496355, "required_usd": 0.3}
+after={"spent_usd": 0.07056289, "reserved_usd": 1.062288, "calls": 266, "audit_headroom_usd": 5.86714911, "required_usd": 0.0}
+
+---
+status=needs_clarification  stop_reason=finish
+model calls=2  tool calls=1  tokens in/out=2154/183  cost=$0.0003  time=3.03s
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges: none recorded.
+trace: /home/masha1313/review/m4-claude-review/traces/FT07_empty_live.jsonl
+rc=0
+before={"spent_usd": 0.07056289, "reserved_usd": 1.062288, "calls": 266, "audit_headroom_usd": 5.86714911, "required_usd": 0.3}
+after={"spent_usd": 0.071508615, "reserved_usd": 1.593432, "calls": 274, "audit_headroom_usd": 5.335059385, "required_usd": 0.0}
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L200
+  src/requests/sessions.py:246-246
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L246
+  src/requests/sessions.py:282-282
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L282
+  src/requests/sessions.py:315-370
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L315
+trace: /home/masha1313/review/m4-claude-review/traces/FT09_R06_agent_r3.jsonl
+rc=0
+before={"spent_usd": 0.07056289, "reserved_usd": 1.062288, "calls": 266, "audit_headroom_usd": 5.86714911, "required_usd": 0.3}
+after={"spent_usd": 0.073745735, "reserved_usd": 1.32786, "calls": 285, "audit_headroom_usd": 5.598394265, "required_usd": 0.0}
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L758
+  tests/test_basic.py:762-762
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L762
+  tests/test_basic.py:763-763
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L763
+  tests/test_basic.py:767-767
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L767
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F09_agent.jsonl
+rc=0
+before={"spent_usd": 0.07056289, "reserved_usd": 1.062288, "calls": 266, "audit_headroom_usd": 5.86714911, "required_usd": 0.3}
+after={"spent_usd": 0.074344135, "reserved_usd": 1.062288, "calls": 285, "audit_headroom_usd": 5.863367865, "required_usd": 0.0}

@@ -1,0 +1,3 @@
+LLMError: RateLimitError (status 429): Rate limit reached | retryable: True
+provider attempts: 4 | spent: 0.0 | retained reservations: 1.062288 | unsettled rows: 4
+=> per 429-failed call the ledger holds 1.062288 USD until manual reconcile; launch cap $10 => ~ 9 such failures exhaust a launch

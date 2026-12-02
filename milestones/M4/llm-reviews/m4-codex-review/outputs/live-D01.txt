@@ -1,0 +1,16 @@
+Investigating D01 in /repo/data/snapshots/requests with agent. Press Ctrl-C to cancel.
+Snapshot: requests@0e322af
+[budget] spent=$0.000000 reserved=$0.000000 available=$200.000000 / $200 (local ledger)
+[budget] spent=$0.000000 reserved=$0.265572 available=$199.734428 / $200 (local ledger)
+[budget] spent=$0.000000 reserved=$0.531144 available=$199.468856 / $200 (local ledger)
+[budget] spent=$0.000000 reserved=$0.796716 available=$199.203284 / $200 (local ledger)
+[budget] spent=$0.000000 reserved=$1.062288 available=$198.937712 / $200 (local ledger)
+(no answer)
+
+---
+status=partial  stop_reason=api_error
+model calls=0  tool calls=0  tokens in/out=0/0  cost=$0.0000  time=10.49s
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges: none recorded.
+trace: /traces/live-D01.jsonl

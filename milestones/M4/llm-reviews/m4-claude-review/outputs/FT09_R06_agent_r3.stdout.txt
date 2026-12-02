@@ -1,0 +1,45 @@
+## Current behavior
+
+During redirect processing, Requests first updates the prepared request’s URL and method, adjusts body-related headers as applicable, and refreshes cookies; it then calls `rebuild_proxies` and `rebuild_auth` before sending the redirected request (`src/requests/sessions.py:219-246`). `rebuild_auth` removes an existing `Authorization` header only when `should_strip_auth(response.request.url, prepared_request.url)` returns true (`src/requests/sessions.py:282-300`).
+
+That policy strips credentials when hostnames differ. For the same hostname, it preserves Authorization for HTTP→HTTPS when the old/new ports are default or omitted; it also preserves it when scheme is unchanged and both ports are default or omitted for that scheme. Otherwise, a changed port or scheme causes stripping (`src/requests/sessions.py:127-157`). In particular, same-host redirects between non-default ports, or same-host HTTP↔HTTPS other than the stated HTTP→HTTPS exception, strip the header.
+
+Credentials can be added again: after possible removal, `rebuild_auth` looks up netrc credentials for the new URL when `Session.trust_env` is true, and calls `prepare_auth` if credentials are found (`src/requests/sessions.py:297-300`). The request preparation code supports URL-embedded credentials when auth is `None`, and turns a two-item tuple into HTTP Basic auth (`src/requests/models.py:588-605`). Thus netrc can reauthenticate for the new host; other authentication mechanisms may also be applied if code supplies them, but this redirect method itself only automatically reapplies netrc credentials. Whether netrc lookup succeeds depends on the runtime environment and `trust_env`.
+
+## Relevant code
+
+- Redirect sequencing, including the exact point before the redirected send: `src/requests/sessions.py:219-246`, `src/requests/sessions.py:259-276`.
+- Header-removal decision and reauthentication: `src/requests/sessions.py:282-300`.
+- Host/scheme/port policy and compatibility exception: `src/requests/sessions.py:127-157`.
+- Auth preparation mechanics: `src/requests/models.py:588-608`.
+
+## Suggested change locations
+
+If the requested policy is to change when Authorization is stripped based on host, scheme, or port, change `SessionRedirectMixin.should_strip_auth` (`src/requests/sessions.py:127-157`). If the desired behavior concerns whether or how credentials are reapplied after stripping (including the `trust_env`/netrc condition), change `SessionRedirectMixin.rebuild_auth` (`src/requests/sessions.py:282-300`). The ticket asks for explanation rather than specifying a new policy, so no particular behavioral change is implied.
+
+## Open questions and limits
+
+The snapshot shows the call to `get_netrc_auth`, but not the implementation or external environment that determines the credentials returned; actual reauthentication therefore depends on netrc lookup outside the shown logic. It also does not establish behavior of third-party custom auth handlers beyond the `prepare_auth` call contract. No specific proposed security-policy change is stated in the ticket.
+
+---
+status=complete  stop_reason=finish
+model calls=8  tool calls=7  tokens in/out=24961/1019  cost=$0.0014  time=13.67s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/requests/models.py:575-620
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/models.py#L575
+  src/requests/models.py:588-588
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/models.py#L588
+  src/requests/sessions.py:120-175
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L120
+  src/requests/sessions.py:127-127
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L127
+  src/requests/sessions.py:200-315
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L200
+  src/requests/sessions.py:246-246
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L246
+  src/requests/sessions.py:282-282
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L282
+  src/requests/sessions.py:315-370
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L315
+trace: /home/masha1313/review/m4-claude-review/traces/FT09_R06_agent_r3.jsonl

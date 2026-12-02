@@ -1,0 +1,9 @@
+(no answer)
+
+---
+status=partial  stop_reason=api_error
+model calls=0  tool calls=0  tokens in/out=0/0  cost=$0.0000  time=0.0s
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges: none recorded.
+trace: /home/masha1313/review/m4-claude-review/outputs/ft07/empty.jsonl

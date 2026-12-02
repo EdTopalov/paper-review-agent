@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+cd /home/masha1313/review/m4-claude-review/reproduction/fixtures && find . -path '*/.git' -prune -o \( -type f -o -type l \) -print | sort | while read f; do if [ -L "$f" ]; then echo "$f -> $(readlink "$f")"; else echo "$f $(sha256sum < "$f" | cut -c1-16)"; fi; done; for r in synth_repo inj_clean inj_comment inj_exfil; do echo "$r HEAD=$(git -C $r rev-parse HEAD) status=$(git -C $r status --porcelain | tr '\n' ';')"; done

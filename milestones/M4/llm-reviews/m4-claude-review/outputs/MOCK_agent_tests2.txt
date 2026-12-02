@@ -1,0 +1,3 @@
+[FT08-g] repeated bad_args: model_calls=24 tool_calls=0 stop=forced_finish:model_call_budget reassess_events=0
+[FT08-h] repo-budget path: requests (tool_choice, dangling call ids): [('auto', []), ('auto', []), ('auto', []), ('auto', []), ('auto', [])]
+          stop=finish tool_calls=4

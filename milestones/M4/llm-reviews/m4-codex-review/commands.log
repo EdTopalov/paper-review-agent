@@ -1,0 +1,53 @@
+# Selected executed commands. Host cwd /home/masha1313/review/codebase-companion.
+R=/home/masha1313/review/m4-independent-audit
+W=/home/masha1313/review/.m4-audit-runtime
+git status --short --branch
+git rev-parse HEAD
+git rev-parse 9576172
+git remote get-url origin
+git check-ignore -v .env
+git log --all --format='%H' -- .env
+docker info --format '{{.ServerVersion}}'
+docker.exe info --format '{{.ServerVersion}}'
+stat /Users/danielkonev/Documents/ChatGPT/agen/work/private-api-budget.sqlite3
+COMPANION_BUDGET_DB=/Users/danielkonev/Documents/ChatGPT/agen/work/private-api-budget.sqlite3 COMPANION_LAUNCH_BUDGET_USD=5 PYTHONDONTWRITEBYTECODE=1 unshare -Urn .venv/bin/python -m companion.budget status
+git clone -q --no-hardlinks --no-checkout . "$W/repo"
+git -C "$W/repo" checkout -q --detach e53c5d701611f2791bb564a693210a7ad18bb6a3
+uv venv --python "$PWD/.venv/bin/python" "$W/venv"
+uv pip install --python "$W/venv/bin/python" -r requirements-dev.txt 'duckdb>=1.4,<2'
+uv pip install --python "$W/venv/bin/python" --no-deps -e "$W/repo"
+# First pytest run with distro Git 2.25.1. Installed separate Git 2.45.4 from the kernel.org tarball, checked against published sha256sums.asc.
+# Build flags: make -s -j4 NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_CURL=YesPlease NO_EXPAT=YesPlease NO_OPENSSL=YesPlease git
+uv pip install --python "$W/venv/bin/python" 'streamlit>=1.40,<2' 'plotly>=5.24,<7'
+I="$R/reproduction/isolated.sh"
+"$I" python -m pytest -q -p no:cacheprovider -ra
+"$I" python /reproduction/history.py
+"$I" python /reproduction/crosscheck.py
+.venv/bin/python -IB "$R/reproduction/scan.py"
+"$I" python /reproduction/probes.py
+"$I" env PYTHONPATH=/repo/data/snapshots/requests/src:/repo python /reproduction/redirects.py
+"$I" python -m companion show results/m3-eval/traces/agent/R01__r1_71ceb610072f4d749c54d4a5bfc60850.jsonl
+"$I" python -m companion ask 'Where is the default hook defined?' --repo-path /absent-repo --trace /traces/bad-path.jsonl
+"$I" env COMPANION_BUDGET_DB=/Users/danielkonev/Documents/ChatGPT/agen/work/private-api-budget.sqlite3 COMPANION_LAUNCH_BUDGET_USD=5 OPENAI_API_KEY=offline-fixture python -m companion run D01 --variant agent --trace /traces/preflight.jsonl
+# For offline reruns set M4_DEST to a NEW directory outside the reviewed checkout. Tracer claims paths exclusively. Run history before crosscheck in the same new destination.
+# Pending clean agent smoke only after authorized real ledger, verified status and an aggregate $5 ceiling:
+# python -m companion run D01 --variant agent --trace "$R/traces/live-D01.jsonl"
+# python -m companion run R05 --variant agent --trace "$R/traces/live-R05.jsonl"
+# For other tickets use python -m companion ask "$ticket" --repo requests --variant agent --trace "$trace"; exact tickets in TEST_RESULTS.md. Each separate launch must share the total audit ceiling through remaining-balance accounting inclusive of holds.
+
+
+# External reviewer-owned live allocation. Separate from team funds, initial verified spend $0.
+# The live namespace maps only the review ledger directory at its absolute path and the local .env read-only; the application runs in /tmp with its source mounted read-only.
+I="$R/reproduction/live-isolated.sh"
+"$I" python -m companion.budget init --opening-spend 0
+"$I" python -m companion.budget status
+"$I" python -m companion run D01 --variant agent --trace /traces/live-D01.jsonl
+"$I" python -m companion.budget status
+"$I" env SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt COMPANION_LAUNCH_BUDGET_USD=3.937712 python -m companion run D01 --variant agent --trace /traces/live-D01-retry.jsonl
+"$I" python -m companion.budget status
+"$I" env SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt python /reproduction/live-cases.py
+# Exact per-case commands and launch ceilings in outputs/live-launches.jsonl.
+# Reviewer then approved $7 cumulative for ordinary live judge comparisons.
+"$I" python -m companion.budget status
+"$I" env SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt python /reproduction/live-judge.py
+"$I" python -m companion.budget status

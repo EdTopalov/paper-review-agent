@@ -1,0 +1,12 @@
+Investigating /absent-repo with agent. Press Ctrl-C to cancel.
+(no answer)
+
+---
+status=partial  stop_reason=worker_error
+model calls=0  tool calls=0  tokens in/out=0/0  cost=$0.0000  time=0.902s
+Usage above covers observed completed calls only; in-flight charges are unknown.
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges: none recorded.
+trace: /traces/bad-path.jsonl
+exit=0

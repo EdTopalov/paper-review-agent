@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/repo/companion/__main__.py", line 4, in <module>
+    main()
+    ~~~~^^
+  File "/repo/companion/cli.py", line 229, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "/repo/companion/cli.py", line 146, in cmd_show
+    print(format_trace(load_trace(Path(args.trace), allow_partial=True), full=args.full))
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/companion/trace.py", line 69, in format_trace
+    out.append(f"ticket: {e['ticket']}")
+                          ~^^^^^^^^^^
+KeyError: 'ticket'
+exit=1

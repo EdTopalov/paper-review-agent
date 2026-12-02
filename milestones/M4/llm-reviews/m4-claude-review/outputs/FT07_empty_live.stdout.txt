@@ -1,0 +1,23 @@
+## Current behavior
+
+No ticket details were provided, so the behavior to investigate cannot be identified.
+
+## Relevant code
+
+The repository snapshot is Requests v2.32.3, but the available information does not indicate which code path or dependency is relevant.
+
+## Suggested change locations
+
+Cannot recommend a change location without knowing the behavior or issue described by the ticket.
+
+## Open questions and limits
+
+Please provide the ticket description, including the observed behavior and expected behavior (or a reproduction).
+
+---
+status=needs_clarification  stop_reason=finish
+model calls=2  tool calls=1  tokens in/out=2154/183  cost=$0.0003  time=3.03s
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges: none recorded.
+trace: /home/masha1313/review/m4-claude-review/traces/FT07_empty_live.jsonl

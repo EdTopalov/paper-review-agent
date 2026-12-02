@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/masha1313/review/.m4-audit-runtime/repo/companion/__main__.py", line 4, in <module>
+    main()
+    ~~~~^^
+  File "/home/masha1313/review/.m4-audit-runtime/repo/companion/cli.py", line 229, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "/home/masha1313/review/.m4-audit-runtime/repo/companion/cli.py", line 118, in cmd_run
+    task = get_task(args.task_id)
+  File "/home/masha1313/review/.m4-audit-runtime/repo/companion/tasks.py", line 61, in get_task
+    raise KeyError(f"unknown task id {task_id!r}")
+KeyError: "unknown task id 'NOPE'"

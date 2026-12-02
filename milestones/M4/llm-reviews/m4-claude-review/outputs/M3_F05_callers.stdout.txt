@@ -1,0 +1,71 @@
+## Current behavior
+
+For an exception raised during request dispatch, Flask calls `handle_user_exception`; ordinary exceptions and trapped `HTTPException`s are looked up using the active request’s `request.blueprints` list. If a handler is found it is invoked; if none is found, the exception is re-raised to the outer dispatch handling. [src/flask/app.py:867-883] [src/flask/app.py:742-772]
+
+The precedence is **status code before exception class**, and within each category **blueprint before app**. More precisely, Flask checks each active blueprint name (in `request.blueprints` order) and then the app (`None`) for the specific HTTP code; only afterward does it check those scopes for a handler matching the exception class or its base classes in MRO order. Thus an app handler for a specific code beats a blueprint handler for a broader exception class. [src/flask/sansio/app.py:823-846]
+
+For non-HTTP exceptions there is no status-code lookup category, so matching is by exception class/MRO in blueprint-then-app scope order. HTTP exceptions normally take the separate HTTP path: if not trapped, Flask calls `handle_http_exception`; code-less exceptions and internal `RoutingException`s bypass registered handlers and are returned unchanged. [src/flask/app.py:764-772] [src/flask/app.py:710-740]
+
+## Relevant code
+
+- `_find_error_handler` encodes the precedence: it gets the exception class/code, loops code before the class-only (`None`) bucket, loops blueprint names before app, and checks the exception MRO within each bucket. [src/flask/sansio/app.py:823-846]
+- Registration accepts an integer code or exception class. Integer codes are resolved through Werkzeug’s imported `default_exceptions`; HTTPException subclasses are stored with their `.code`, while other exception classes use the class-only bucket. Unknown codes raise `ValueError`. [src/flask/sansio/scaffold.py:641-655] [src/flask/sansio/scaffold.py:657-698]
+- The registration API is available on both apps and blueprints; a blueprint handler applies to requests handled by that blueprint, while app handlers are application-wide. [src/flask/sansio/scaffold.py:600-619]
+- `handle_user_exception` forwards untrapped `HTTPException`s to `handle_http_exception`, where code-less exceptions and routing exceptions are explicitly excluded before shared lookup. [src/flask/app.py:764-772] [src/flask/app.py:710-740]
+
+## Suggested change locations
+
+If the intended change is precedence, change `_find_error_handler` in `src/flask/sansio/app.py`; its loop nesting directly specifies code-vs-class and blueprint-vs-app priority. If the intended change is which blueprint scopes participate, investigate the `request.blueprints` input and the blueprint registration/request context path; this lookup receives the names rather than deciding which blueprint is active. For changes to accepted registrations or code-to-exception mapping, change `_get_exc_class_and_code` and/or `register_error_handler` in `src/flask/sansio/scaffold.py`. [src/flask/sansio/app.py:823-846] [src/flask/sansio/scaffold.py:641-698]
+
+## Open questions and limits
+
+The ticket asks how current behavior works, not for a specific desired alternative, so no behavioral change is assumed. The status-code mapping depends on Werkzeug’s `default_exceptions`; Flask’s shown code establishes that dependency, but the third-party mapping contents are outside this snapshot. [src/flask/sansio/scaffold.py:657-698]
+
+---
+status=complete  stop_reason=finish
+model calls=15  tool calls=14  tokens in/out=69513/1491  cost=$0.0024  time=25.39s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/flask/app.py:710-742
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L710
+  src/flask/app.py:725-795
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L725
+  src/flask/app.py:742-742
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L742
+  src/flask/app.py:742-773
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L742
+  src/flask/app.py:855-890
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L855
+  src/flask/app.py:882-882
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L882
+  src/flask/sansio/app.py:656-690
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/app.py#L656
+  src/flask/sansio/app.py:790-865
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/app.py#L790
+  src/flask/sansio/app.py:823-823
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/app.py#L823
+  src/flask/sansio/app.py:823-846
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/app.py#L823
+  src/flask/sansio/app.py:831-831
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/app.py#L831
+  src/flask/sansio/app.py:836-836
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/app.py#L836
+  src/flask/sansio/blueprints.py:388-388
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/blueprints.py#L388
+  src/flask/sansio/blueprints.py:397-397
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/blueprints.py#L397
+  src/flask/sansio/scaffold.py:123-123
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L123
+  src/flask/sansio/scaffold.py:600-660
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L600
+  src/flask/sansio/scaffold.py:623-623
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L623
+  src/flask/sansio/scaffold.py:653-653
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L653
+  src/flask/sansio/scaffold.py:654-654
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L654
+  src/flask/sansio/scaffold.py:657-657
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L657
+  src/flask/sansio/scaffold.py:657-700
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L657
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F05_callers.jsonl

@@ -1,0 +1,81 @@
+Investigating F10 in /repo/data/snapshots/flask with agent. Press Ctrl-C to cancel.
+Snapshot: flask@c12a5d8
+[budget] spent=$0.012410 reserved=$1.062288 available=$198.925302 / $200 (local ledger)
+[budget] spent=$0.012520 reserved=$1.062288 available=$198.925192 / $200 (local ledger)
+Step 1: search (ok), 9 new source lines
+[budget] spent=$0.012520 reserved=$1.062288 available=$198.925192 / $200 (local ledger)
+[budget] spent=$0.012693 reserved=$1.062288 available=$198.925019 / $200 (local ledger)
+Step 2: read_lines (ok), 164 new source lines
+[budget] spent=$0.012693 reserved=$1.062288 available=$198.925019 / $200 (local ledger)
+[budget] spent=$0.013016 reserved=$1.062288 available=$198.924696 / $200 (local ledger)
+Step 3: read_lines (ok), 189 new source lines
+[budget] spent=$0.013016 reserved=$1.062288 available=$198.924696 / $200 (local ledger)
+[budget] spent=$0.013398 reserved=$1.062288 available=$198.924314 / $200 (local ledger)
+Step 4: read_lines (ok), 24 new source lines
+[budget] spent=$0.013398 reserved=$1.062288 available=$198.924314 / $200 (local ledger)
+[budget] spent=$0.013559 reserved=$1.062288 available=$198.924153 / $200 (local ledger)
+Step 5: search (ok), 1 new source lines
+[budget] spent=$0.013559 reserved=$1.062288 available=$198.924153 / $200 (local ledger)
+[budget] spent=$0.013663 reserved=$1.062288 available=$198.924049 / $200 (local ledger)
+Step 6: read_lines (ok), 23 new source lines
+[budget] spent=$0.013663 reserved=$1.062288 available=$198.924049 / $200 (local ledger)
+[budget] spent=$0.014214 reserved=$1.062288 available=$198.923498 / $200 (local ledger)
+## Current behavior
+
+Flask’s built-in session backend already enforces a maximum age for signed session cookies: on each request it calls the timed serializer with `max_age` equal to `PERMANENT_SESSION_LIFETIME`; a `BadSignature` (including an expired signature) is treated as an empty session. The default lifetime is 31 days. `itsdangerous` supplies the timestamp validation behavior, so the exact low-level expiry check is outside this snapshot. (The load and error handling are at `src/flask/sessions.py:320-332`; the default is at `src/flask/app.py:182`.)
+
+The browser-side cookie expiration is different: Flask only emits an `Expires` value for sessions marked permanent. The default expiration helper returns current time plus configured lifetime when `session.permanent` is true, otherwise `None` (a browser-session cookie). (`src/flask/sessions.py:227-235`, `src/flask/sessions.py:367-378`.) Permanence is controlled by the session’s `_permanent` key and defaults to false. (`src/flask/sessions.py:27-34`.) Thus even non-permanent cookies are rejected by the server after the configured max age, despite lacking a persistent browser expiration.
+
+Permanent cookies are refreshed on each request by default: the default setting is true, and `should_set_cookie` returns true for permanent sessions under that setting; modified sessions are also saved. (`src/flask/app.py:192`, `src/flask/sessions.py:237-251`, `src/flask/sessions.py:364-378`.) Consequently, the configured age is measured from the most recent signing when refresh happens, not necessarily from when the session was first created.
+
+## Relevant code
+
+- `SessionMixin.permanent` reads/writes `_permanent`, defaulting to false: `src/flask/sessions.py:24-34`.
+- `SessionInterface.get_expiration_time` supplies cookie expiry for permanent sessions only: `src/flask/sessions.py:227-235`.
+- `SecureCookieSessionInterface.open_session` enforces `PERMANENT_SESSION_LIFETIME` for every received signed cookie, regardless of permanence: `src/flask/sessions.py:320-332`.
+- `SecureCookieSessionInterface.save_session` sets the cookie’s expiry from the helper and handles empty sessions/deletion: `src/flask/sessions.py:334-378`.
+- Configuration defaults: 31 days and refresh-each-request enabled: `src/flask/app.py:176-193`.
+
+## Suggested change locations
+
+The ticket is underspecified against the current implementation: expiration already exists for the default signed-cookie backend, but the meaning of “sessions should expire” could instead mean that all cookies must have an explicit browser expiration, that only permanent sessions should have server-side expiry, or that session lifetime should stop sliding with refresh. Those choices change where and how to modify the code. Likely touchpoints are `SecureCookieSessionInterface.open_session` for server-side age enforcement, `SessionInterface.get_expiration_time` / `SecureCookieSessionInterface.save_session` for cookie `Expires`, and the lifetime/refresh configuration defaults in `src/flask/app.py:182-192`. Custom session backends implement their own `open_session`/`save_session`, so default-backend behavior cannot ensure expiration for them (`src/flask/sessions.py:112-117`, `src/flask/sessions.py:253-274`).
+
+## Open questions and limits
+
+What precise expiration behavior does the ticket require—browser-visible expiration for every session, server-side expiration, or both, and should expiration be sliding or absolute? The snapshot demonstrates existing timed signing and verification, but does not include the internals of `itsdangerous` or behavior of custom session backends.
+
+---
+status=needs_clarification  stop_reason=finish
+model calls=7  tool calls=6  tokens in/out=32364/1137  cost=$0.0018  time=13.3s
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/flask/app.py:174-198
+    file:///repo/data/snapshots/flask/src/flask/app.py#L174
+  src/flask/app.py:182-182
+    file:///repo/data/snapshots/flask/src/flask/app.py#L182
+  src/flask/app.py:192-192
+    file:///repo/data/snapshots/flask/src/flask/app.py#L192
+  src/flask/sansio/app.py:223-223
+    file:///repo/data/snapshots/flask/src/flask/sansio/app.py#L223
+  src/flask/sansio/app.py:225-225
+    file:///repo/data/snapshots/flask/src/flask/sansio/app.py#L225
+  src/flask/sansio/app.py:226-226
+    file:///repo/data/snapshots/flask/src/flask/sansio/app.py#L226
+  src/flask/sessions.py:1-190
+    file:///repo/data/snapshots/flask/src/flask/sessions.py#L1
+  src/flask/sessions.py:190-355
+    file:///repo/data/snapshots/flask/src/flask/sessions.py#L190
+  src/flask/sessions.py:234-234
+    file:///repo/data/snapshots/flask/src/flask/sessions.py#L234
+  src/flask/sessions.py:327-327
+    file:///repo/data/snapshots/flask/src/flask/sessions.py#L327
+  src/flask/sessions.py:334-379
+    file:///repo/data/snapshots/flask/src/flask/sessions.py#L334
+  tests/test_basic.py:386-386
+    file:///repo/data/snapshots/flask/tests/test_basic.py#L386
+  tests/test_config.py:213-213
+    file:///repo/data/snapshots/flask/tests/test_config.py#L213
+  tests/test_config.py:214-214
+    file:///repo/data/snapshots/flask/tests/test_config.py#L214
+trace: /traces/live-ambiguous-agent.jsonl

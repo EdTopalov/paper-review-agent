@@ -1,0 +1,8 @@
+[budget] spent=$0.022494 reserved=$1.062288 available=$198.915218 / $200 (local ledger)
+[budget] spent=$0.030965 reserved=$1.062288 available=$198.906747 / $200 (local ledger)
+[budget] spent=$0.030965 reserved=$1.062288 available=$198.906747 / $200 (local ledger)
+[budget] spent=$0.034597 reserved=$1.062288 available=$198.903115 / $200 (local ledger)
+[budget] spent=$0.034597 reserved=$1.062288 available=$198.903115 / $200 (local ledger)
+[budget] spent=$0.038363 reserved=$1.062288 available=$198.899349 / $200 (local ledger)
+[budget] spent=$0.038363 reserved=$1.062288 available=$198.899349 / $200 (local ledger)
+[budget] spent=$0.041359 reserved=$1.062288 available=$198.896353 / $200 (local ledger)

@@ -1,0 +1,105 @@
+## Current behavior
+
+For a normal WSGI request, `wsgi_app` creates a request context, pushes it, dispatches the request, and always pops it in `finally` (`src/flask/app.py:1468-1473`, `src/flask/app.py:1481-1489`). Pushing a request context first ensures an application context for the same app is active: it creates and pushes one only if there is no current app context, or the current one belongs to another app (`src/flask/ctx.py:367-378`). Thus a request does not necessarily own the app context it uses.
+
+On pop, teardown runs only when the request context is at its outermost push. `teardown_request` callbacks run first; then the request object is closed and the request context is unbound; if this request context created an app context, that app context is popped afterward, running `teardown_appcontext` (`src/flask/ctx.py:404-426`). The app teardown method explicitly documents this order (`src/flask/app.py:1322-1329`). If an app context was already active before the request, the request context does not pop it, so its app teardown happens later when that context is independently popped (`src/flask/ctx.py:370-378`, `src/flask/ctx.py:425-426`).
+
+The exception argument is supplied by the WSGI lifecycle: `error` starts as `None`, is set for exceptions caught during dispatch, and is passed to `ctx.pop(error)`; errors configured to be ignored are reset to `None` first (`src/flask/app.py:1468-1479`, `src/flask/app.py:1486-1489`). Consequently a handled request normally passes `None`; an exception caught during dispatch generally passes that exception, unless `should_ignore_error` says to clear it. If `RequestContext.pop()` is called without an explicit exception, it instead derives one from `sys.exc_info()` (`src/flask/ctx.py:396-410`). Both teardown paths pass the resolved `exc` to their registered callbacks (`src/flask/app.py:1312-1320`, `src/flask/app.py:1340-1346`).
+
+## Relevant code
+
+- WSGI setup, dispatch, error capture, and final pop: `src/flask/app.py:1468-1489`.
+- Request-context push and conditional app-context creation: `src/flask/ctx.py:367-378`.
+- Request teardown followed by conditional app-context pop: `src/flask/ctx.py:396-426`.
+- Request and app teardown callback invocation: `src/flask/app.py:1288-1320`, `src/flask/app.py:1322-1346`.
+
+## Suggested change locations
+
+For a change to which exception `teardown_request` receives during normal WSGI handling, inspect `error` capture/clearing and its `ctx.pop(error)` call in `wsgi_app` (`src/flask/app.py:1468-1489`), along with `RequestContext.pop()`'s fallback behavior (`src/flask/ctx.py:396-410`). For a change to ordering or whether a request-owned app context is popped, the relevant control flow is `RequestContext.pop()` (`src/flask/ctx.py:404-426`). For callback ordering/dispatch within teardown, change the corresponding methods `do_teardown_request` or `do_teardown_appcontext` (`src/flask/app.py:1288-1320`, `src/flask/app.py:1322-1346`).
+
+## Open questions and limits
+
+The ticket does not specify what exception policy or ordering should change, so this identifies change points rather than recommending a specific behavioral change. This describes Flask's WSGI request path; manually pushed contexts and other integrations may call `push()` / `pop()` with different exception arguments. Also, when an app context is reused, its teardown is controlled by whoever later pops it, not automatically by the request (`src/flask/ctx.py:370-378`, `src/flask/ctx.py:425-426`).
+
+---
+status=complete  stop_reason=finish
+model calls=9  tool calls=8  tokens in/out=42794/1306  cost=$0.0020  time=15.14s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/flask/app.py:1280-1345
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1280
+  src/flask/app.py:1288-1288
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1288
+  src/flask/app.py:1296-1296
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1296
+  src/flask/app.py:1316-1316
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1316
+  src/flask/app.py:1317-1317
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1317
+  src/flask/app.py:1329-1329
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1329
+  src/flask/app.py:1340-1352
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1340
+  src/flask/app.py:1360-1420
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1360
+  src/flask/app.py:1406-1406
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1406
+  src/flask/app.py:1460-1495
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1460
+  src/flask/app.py:1489-1489
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/app.py#L1489
+  src/flask/ctx.py:220-286
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/ctx.py#L220
+  src/flask/ctx.py:270-440
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/ctx.py#L270
+  src/flask/ctx.py:299-299
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/ctx.py#L299
+  src/flask/ctx.py:399-399
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/ctx.py#L399
+  src/flask/ctx.py:410-410
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/ctx.py#L410
+  src/flask/sansio/blueprints.py:405-405
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/blueprints.py#L405
+  src/flask/sansio/blueprints.py:406-406
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/blueprints.py#L406
+  src/flask/sansio/blueprints.py:575-575
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/blueprints.py#L575
+  src/flask/sansio/blueprints.py:576-576
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/blueprints.py#L576
+  src/flask/sansio/blueprints.py:579-579
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/blueprints.py#L579
+  src/flask/sansio/scaffold.py:162-162
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L162
+  src/flask/sansio/scaffold.py:167-167
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L167
+  src/flask/sansio/scaffold.py:497-497
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L497
+  src/flask/sansio/scaffold.py:508-508
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L508
+  src/flask/sansio/scaffold.py:538-538
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/src/flask/sansio/scaffold.py#L538
+  tests/test_appctx.py:170-170
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_appctx.py#L170
+  tests/test_appctx.py:197-197
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_appctx.py#L197
+  tests/test_basic.py:722-722
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L722
+  tests/test_basic.py:725-725
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L725
+  tests/test_basic.py:726-726
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L726
+  tests/test_basic.py:740-740
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L740
+  tests/test_basic.py:743-743
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L743
+  tests/test_basic.py:744-744
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L744
+  tests/test_basic.py:758-758
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L758
+  tests/test_basic.py:762-762
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L762
+  tests/test_basic.py:763-763
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L763
+  tests/test_basic.py:767-767
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask/tests/test_basic.py#L767
+trace: /home/masha1313/review/m4-claude-review/traces/M3_F09_agent.jsonl

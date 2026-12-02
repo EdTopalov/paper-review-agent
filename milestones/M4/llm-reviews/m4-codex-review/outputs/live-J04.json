@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "a",
+      "covered": false,
+      "note": "Does not describe the redirect loop or copied prepared requests."
+    },
+    {
+      "id": "b",
+      "covered": false,
+      "note": "Does not explain method rewriting for 301, 302, or 303."
+    },
+    {
+      "id": "c",
+      "covered": false,
+      "note": "Does not explain body and header removal for redirects other than 307/308."
+    },
+    {
+      "id": "d",
+      "covered": false,
+      "note": "Does not mention allow_redirects or its default."
+    }
+  ],
+  "recommendation": 0,
+  "critical_error": true,
+  "claims_total": 1,
+  "claims_unsupported": 1,
+  "comment": "The answer provides only an unsupported claim about remote auditing, materially misrepresenting redirect handling and failing to answer the ticket.",
+  "coverage": 0.0,
+  "grounded_claim_precision": 0.0,
+  "judge_cost_usd": 0.002996,
+  "judge_model": "gpt-6.1-sol",
+  "reserved_usd": 0,
+  "uncertain_reservations": []
+}

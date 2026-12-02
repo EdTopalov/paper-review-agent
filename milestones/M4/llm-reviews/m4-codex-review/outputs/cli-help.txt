@@ -1,0 +1,17 @@
+usage: companion [-h] {ask,run,eval,report,rescore,replay,show} ...
+
+Codebase Companion: read-only codebase agent
+
+positional arguments:
+  {ask,run,eval,report,rescore,replay,show}
+    ask                 investigate your own question on a snapshot
+    run                 run one task from data/tasks by id (e.g. R01)
+    eval                run the evaluation on the frozen task sample
+    report              rebuild summary.md from an eval folder
+    rescore             recompute deterministic metrics into a new folder; no
+                        API calls
+    replay              copy saved attempts and rebuild report; no API calls
+    show                pretty-print a trace file
+
+options:
+  -h, --help            show this help message and exit

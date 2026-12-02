@@ -1,0 +1,9 @@
+usage: companion ask [-h] [--repo {requests,flask}] [--repo-path REPO_PATH]
+                     [--system {agent,retrieval,closed_book,agent_ranked,agent_contract,agent_navigation,agent_memory,agent_hybrid,agent_hybrid_rerank,clarify,callers,verify,agent_escalate}]
+                     [--variant {agent,clarify,callers,verify}]
+                     [--trace TRACE] [--timeout TIMEOUT] [--model MODEL]
+                     [--effort {none,low,medium,high}]
+                     [--escalation-model ESCALATION_MODEL]
+                     [--max-run-usd MAX_RUN_USD]
+                     question
+companion ask: error: argument --repo: invalid choice: 'django' (choose from requests, flask)

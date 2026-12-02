@@ -1,0 +1,42 @@
+db7ba6ab01efd159aee359192db369562ac34518 Supervise evaluation stages and separate offline execution modes
+74fa326bbde46784d5a9e6094049a4ebdb1b6d6e Add opt-in hybrid source search and bounded reranking
+a72bd3f90917de6afdb6e5b6fd629c7f980c0a2c Merge remote-tracking branch 'origin/main' into codex/issue-10-navigation
+c3e50d735e92a6fc8d961331ca7e840eebe7670e Add opt-in bounded static symbol navigation
+b333cbdd1eaf7dd87ceb0980168b485ea130941b Add opt-in task evidence memory
+0532baa923fa89bfe2f3713b3914ed99d97df014 Integrate M3 variants with current main
+8eb43908565b0ad585ae849718f67eb05086e1ce Merge main and isolate answer contract as opt-in
+a4681470cfed7998c928d2abd898d4694f9a3b08 Make ranked retrieval an opt-in agent system
+d558d7c4fd752c74a019d36558ce9a55119c5dc3 Merge main and bound lexical ranking memory
+0530a6647d68e5203612cd1d551f9b9cbb2b1bdf Merge shared budget and preserve clarification state
+5b2b567b4dd1e52513b11ae9f258350182a474ac Merge main and preserve empty clarification in cancellable CLI
+236c75bde442b611470d967f9bcbd11d4ae304bb Merge main into shared budget with privacy and worker integration
+570aa491300f2de1e6261e07646e7d825a44c943 feat: add independent M3 clarification caller and review variants
+23676606afe3547737a5ba6000794beaa19ed817 Enforce shared API budget and account for every model request
+0ed26753ab3751d424e38dfe04311509b4a8d212 Keep answer contract independent and preserve empty CLI clarification
+0a8d25bfbeadfaf07b9e15bbae5e63210203ab0c Fix quoted credential redaction and metadata trace display
+71364a0abb976ab890977919bf9ccb9fc70b3b02 Add ranked lexical retrieval and exact-symbol tools
+eb8ff24372205b7f7029405e123fda3bad67d0df Add answerability contract and bound clarification requests
+adb6f1c4601f9ca5ec9dbd9b0fd3ae2b65dc9030 Add source and trace privacy controls for W1
+c5142a1103191f74489d62a13e2ee2a6b83f27d9 Fix evaluation integrity, citation grounding, and agent runtime safety
+a716e4058b1737212c6e6c0426021969485dbd9d Add evaluation
+54134c23ef3866de067106edc9721f1fc3ad5399 Add agents and tools
+8f00a22ab4e1e0e1bb0eccbde4fb2385b6d76772 Require targeted clarification and report full cost per correct result
+
+M	companion/contract_judge.py
+d4072ba8cb85d6ee196a4915fbdc2eb8bcafaa26 Add held-out ablation release and isolated contract grading
+
+A	companion/contract_judge.py
+M	companion/worker.py
+83b7ef6fc2eecfab603a485ec139e95b1b27625f Persist linked judge attempts and recover interrupted grading costs
+
+M	companion/judge.py
+M	companion/worker.py
+db7ba6ab01efd159aee359192db369562ac34518 Supervise evaluation stages and separate offline execution modes
+
+M	companion/budget.py
+M	companion/worker.py
+aeb4ceb7e05e4601bdf0747b5879f2b0c5d66286 Merge branch 'main' of https://github.com/Sedoxxx/codebase-companion into codex/paired-eval-statistics
+b6eba25fc4d1f29c2f73a231b8073d330d99bfd2 Add paired evaluation statistics and label calibration
+
+M	companion/evals/metrics.py
+M	companion/report.py

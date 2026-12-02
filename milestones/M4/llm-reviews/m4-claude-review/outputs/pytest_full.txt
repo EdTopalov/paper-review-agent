@@ -1,0 +1,30 @@
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', '/tmp/pytest-of-masha1313/pytest-2/test_concurrent_index_publicat0/repo', 'init', '-b', 'main']' returned non-zero exit status 129.
+
+../../../.local/share/uv/python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/subprocess.py:577: CalledProcessError
+=========================== short test summary info ============================
+FAILED tests/test_hybrid.py::test_fusion_reranking_and_snapshot_identity - su...
+FAILED tests/test_hybrid.py::test_tool_reads_prebuilt_index_and_only_reports_complete_lines
+FAILED tests/test_hybrid.py::test_concurrent_index_publication_keeps_one_consistent_snapshot
+ERROR tests/test_index.py::test_incremental_rename_delete_dirty_and_branch_switch
+ERROR tests/test_index.py::test_revisions_text_cache_and_shifted_citation_ranges
+ERROR tests/test_index.py::test_failed_embedding_rolls_back_publication_and_cache
+ERROR tests/test_index.py::test_privacy_and_vector_validation - subprocess.Ca...
+ERROR tests/test_index.py::test_persistent_index_reader_sees_only_published_snapshot
+ERROR tests/test_index.py::test_query_keeps_validated_model_during_concurrent_publication
+3 failed, 397 passed, 6 errors in 51.32s

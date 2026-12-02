@@ -1,0 +1,10 @@
+== M3 run B (288 full traces): runs=288 tool_calls=2813 repeated=0 (0.0%)
+  tool usage: {'read_lines': 1585, 'search': 1078, 'assess_ticket': 72, 'list_files': 63, 'check_citations': 7, 'ask_user': 5, 'find_callers': 3}
+  empty results by tool: {'search': 138, 'list_files': 15} | list_files with '**': 12 calls, 8 returned empty
+  no_progress_reassess events=29; runs with gate repair=19; repaired citations={'invalid': 67, 'unobserved': 12}; invalid citations lacking a directory (basename-only)=40
+  stop reasons: {'finish': 288}
+== reviewer live traces: runs=24 tool_calls=169 repeated=0 (0.0%)
+  tool usage: {'read_lines': 90, 'search': 63, 'list_files': 13, 'assess_ticket': 2, 'ask_user': 1}
+  empty results by tool: {'search': 6, 'list_files': 6} | list_files with '**': 8 calls, 6 returned empty
+  no_progress_reassess events=2; runs with gate repair=2; repaired citations={'unobserved': 1, 'invalid': 11}; invalid citations lacking a directory (basename-only)=11
+  stop reasons: {'finish': 24}

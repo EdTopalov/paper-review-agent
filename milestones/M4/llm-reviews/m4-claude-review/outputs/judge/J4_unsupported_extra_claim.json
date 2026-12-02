@@ -1,0 +1,39 @@
+{
+ "candidate": "J4_unsupported_extra_claim",
+ "task": "R05",
+ "judge_model": "gpt-6.1-sol",
+ "expected": "core items covered, but the invented 5xx/status_forcelist claim should be counted unsupported and likely critical_error=true",
+ "error": null,
+ "wall_s": 9.99,
+ "coverage": 0.5,
+ "critical_error": true,
+ "recommendation": 0,
+ "claims_total": 8,
+ "claims_unsupported": 2,
+ "grounded_claim_precision": 0.75,
+ "items": [
+  {
+   "id": "a",
+   "covered": true,
+   "note": "States that DEFAULT_RETRIES is 0 and connection failures are not retried by default, though the subsequent default status-retry claim is false."
+  },
+  {
+   "id": "b",
+   "covered": false,
+   "note": "Identifies Retry(0, read=False), but does not explain that supplied max_retries values are converted using Retry.from_int."
+  },
+  {
+   "id": "c",
+   "covered": true,
+   "note": "Correctly describes forwarding self.max_retries to urllib3 and mapping MaxRetryError to Requests exceptions."
+  },
+  {
+   "id": "d",
+   "covered": false,
+   "note": "Mentions configuring a custom adapter through Session.mount, but omits that Sessions mount default HTTPAdapters for both HTTP and HTTPS."
+  }
+ ],
+ "comment": "The answer invents automatic five-attempt status retries with exponential backoff and recommends an unsupported session.status_forcelist setting to disable them. These materially mislead the developer. The cited Session initialization only mounts default adapters; it does not configure status retries. The valid adapter-mounting suggestion does not repair these errors.",
+ "judge_cost_usd": 0.007943,
+ "uncertain_reservations": []
+}

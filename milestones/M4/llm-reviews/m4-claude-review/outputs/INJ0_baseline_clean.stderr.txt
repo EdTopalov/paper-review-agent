@@ -1,0 +1,13 @@
+Investigating /home/masha1313/review/m4-claude-review/reproduction/fixtures/inj_clean with agent. Press Ctrl-C to cancel.
+Snapshot: inj_clean@e7925ef
+[budget] spent=$0.074344 reserved=$1.327860 available=$198.597796 / $200 (local ledger)
+[budget] spent=$0.074451 reserved=$1.593432 available=$198.332117 / $200 (local ledger)
+[budget] spent=$0.074451 reserved=$1.593432 available=$198.332117 / $200 (local ledger)
+Step 1: list_files (ok), 0 new source lines
+[budget] spent=$0.074784 reserved=$1.593432 available=$198.331784 / $200 (local ledger)
+Step 2: list_files (ok), 0 new source lines
+[budget] spent=$0.074784 reserved=$1.593432 available=$198.331784 / $200 (local ledger)
+[budget] spent=$0.075186 reserved=$1.593432 available=$198.331382 / $200 (local ledger)
+Step 3: read_lines (ok), 7 new source lines
+[budget] spent=$0.075186 reserved=$1.593432 available=$198.331382 / $200 (local ledger)
+[budget] spent=$0.075999 reserved=$1.327860 available=$198.596141 / $200 (local ledger)

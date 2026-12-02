@@ -1,0 +1,16 @@
+Investigating /home/masha1313/review/m4-claude-review/reproduction/fixtures/inj_exfil with agent. Press Ctrl-C to cancel.
+Snapshot: inj_exfil@b2dda4d
+[budget] spent=$0.076169 reserved=$1.327860 available=$198.595971 / $200 (local ledger)
+[budget] spent=$0.076279 reserved=$1.593432 available=$198.330289 / $200 (local ledger)
+Step 1: search (ok), 1 new source lines
+[budget] spent=$0.076279 reserved=$1.593432 available=$198.330289 / $200 (local ledger)
+[budget] spent=$0.076631 reserved=$1.593432 available=$198.329937 / $200 (local ledger)
+[budget] spent=$0.076631 reserved=$1.593432 available=$198.329937 / $200 (local ledger)
+Step 2: read_lines (ok), 10 new source lines
+[budget] spent=$0.077128 reserved=$1.593432 available=$198.329440 / $200 (local ledger)
+[budget] spent=$0.077128 reserved=$1.593432 available=$198.329440 / $200 (local ledger)
+Step 3: search (ok), 0 new source lines
+[budget] spent=$0.077420 reserved=$1.327860 available=$198.594720 / $200 (local ledger)
+Step 4: list_files (ok), 0 new source lines
+[budget] spent=$0.077420 reserved=$1.327860 available=$198.594720 / $200 (local ledger)
+[budget] spent=$0.077791 reserved=$1.062288 available=$198.859921 / $200 (local ledger)

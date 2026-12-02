@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "a",
+      "covered": true,
+      "note": "Describes the resolver reading the redirect target, copying the prepared request, and sending it again."
+    },
+    {
+      "id": "b",
+      "covered": true,
+      "note": "Correctly states all method-rewriting rules, including the HEAD exceptions and POST-only rule for 301."
+    },
+    {
+      "id": "c",
+      "covered": true,
+      "note": "Correctly identifies the 307/308 exceptions and all three removed headers, along with clearing the body."
+    },
+    {
+      "id": "d",
+      "covered": false,
+      "note": "Explains that disabling redirect following prevents sending the next request, but does not identify allow_redirects or state that following redirects is enabled by default."
+    }
+  ],
+  "recommendation": 2,
+  "critical_error": false,
+  "claims_total": 7,
+  "claims_unsupported": 0,
+  "comment": "Accurately explains the observed POST-to-GET behavior and the independent body-clearing rule, with concrete supporting source locations. The principal omission is the explicit allow_redirects=True default."
+}

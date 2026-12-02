@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "a",
+      "covered": false,
+      "note": "Does not describe the redirect loop, target lookup, or copied prepared request."
+    },
+    {
+      "id": "b",
+      "covered": false,
+      "note": "Correctly states the POST-on-302 case but omits 303, the HEAD exceptions, and POST-on-301 behavior."
+    },
+    {
+      "id": "c",
+      "covered": false,
+      "note": "Does not explain body removal or removal of entity headers for redirects other than 307/308."
+    },
+    {
+      "id": "d",
+      "covered": false,
+      "note": "Does not mention allow_redirects or its default."
+    }
+  ],
+  "recommendation": 0,
+  "critical_error": false,
+  "claims_total": 1,
+  "claims_unsupported": 0,
+  "comment": "The sole claim is correct and supported, but the answer is too incomplete to explain exactly when requests changes methods or drops bodies.",
+  "coverage": 0.0,
+  "grounded_claim_precision": 1.0,
+  "judge_cost_usd": 0.003766,
+  "judge_model": "gpt-6.1-sol",
+  "reserved_usd": 0,
+  "uncertain_reservations": []
+}

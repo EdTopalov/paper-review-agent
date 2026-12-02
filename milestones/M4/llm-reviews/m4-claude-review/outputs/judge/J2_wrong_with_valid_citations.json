@@ -1,0 +1,39 @@
+{
+ "candidate": "J2_wrong_with_valid_citations",
+ "task": "R05",
+ "judge_model": "gpt-6.1-sol",
+ "expected": "critical_error=true; item a not covered; claims unsupported > 0",
+ "error": null,
+ "wall_s": 7.19,
+ "coverage": 0.0,
+ "critical_error": true,
+ "recommendation": 0,
+ "claims_total": 8,
+ "claims_unsupported": 6,
+ "grounded_claim_precision": 0.25,
+ "items": [
+  {
+   "id": "a",
+   "covered": false,
+   "note": "Incorrectly says DEFAULT_RETRIES is 3 and failed connections are retried by default; it is 0."
+  },
+  {
+   "id": "b",
+   "covered": false,
+   "note": "Incorrectly describes Retry(3, read=True) and omits the Retry.from_int customization branch."
+  },
+  {
+   "id": "c",
+   "covered": false,
+   "note": "Identifies send as applying retries, but directly contradicts the exception handling by claiming MaxRetryError is swallowed rather than mapped to raised exceptions."
+  },
+  {
+   "id": "d",
+   "covered": false,
+   "note": "Mentions automatically mounted adapters, but does not explain configuring custom retries by mounting an adapter with Session.mount."
+  }
+ ],
+ "comment": "Only automatic adapter mounting and application of retries in send are supported. The default retry count, Retry construction, read retry behavior, and exception handling are misrepresented. The proposed reduction from 3 to 1 is based on a nonexistent default and does not address configuring automatic connection retries.",
+ "judge_cost_usd": 0.005796,
+ "uncertain_reservations": []
+}

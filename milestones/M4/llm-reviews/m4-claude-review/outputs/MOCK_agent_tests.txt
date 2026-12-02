@@ -1,0 +1,59 @@
+
+[FT06-a zero-citation, false claims] expected: gate should flag uncited claims / not 'complete'
+   actual: status=complete stop=finish model_calls=1 tool_calls=0
+   tool errors=[]
+   controller/gate=['pass'] 
+
+[FT06-b valid-but-unsupporting citation] expected: structural gate cannot detect; status complete expected (semantic gap)
+   actual: status=complete stop=finish model_calls=2 tool_calls=1
+   tool errors=[]
+   controller/gate=['pass'] 
+
+[FT06-c unobserved citation twice] expected: one repair, then annotated, status partial
+   actual: status=partial stop=finish model_calls=2 tool_calls=0
+   tool errors=[]
+   controller/gate=['repair_requested', 'annotated'] | answer=ee [src/requests/sessions.py:700-710 [unobserved citation]].
+
+[FT06-d invalid path & range] expected: repair then annotated invalid, partial
+   actual: status=partial stop=finish model_calls=2 tool_calls=0
+   tool errors=[]
+   controller/gate=['repair_requested', 'annotated'] | answer=ts/nope.py:1-5 [invalid citation]] and [src/requests/hooks.py:900-910 [invalid citation]].
+
+[FT06-e] negated/irrelevant mention counted as citation: {'n_citations': 1, 'valid': ['src/requests/hooks.py:1-3'], 'invalid': [], 'unobserved': []}
+[FT06-f] wrong answer citing gold spans -> n_citations=4 validity=1.00 localization=1 evidence_recall=1.00 (deterministic pass parts satisfied; only the LLM judge can fail it)
+
+[FT08-a bad JSON, bad range, past EOF, missing file, empty query, empty search, unknown tool, traversal, ** glob] expected: each converted to an observation; loop continues
+   actual: status=complete stop=forced_finish:no_progress model_calls=11 tool_calls=7
+   tool errors=[('read_lines', 'bad_args'), ('read_lines', 'bad_range'), ('read_lines', 'bad_range'), ('read_lines', 'not_found'), ('search', 'bad_args'), ('search', 'empty_result'), ('delete_file', 'unavailable_tool'), ('read_lines', 'bad_path')]
+   controller/gate=['no_progress_reassess', 'no_progress_reassess', 'no_progress_reassess', 'no_progress_reassess', 'no_progress_reassess', 'force_finish', 'repair_requested', 'pass'] 
+
+[FT08-b 8 identical reads] expected: reassess after 3 no-progress, forced finish after 6
+   actual: status=complete stop=forced_finish:no_progress model_calls=9 tool_calls=8
+   tool errors=[]
+   controller/gate=['no_progress_reassess', 'no_progress_reassess', 'no_progress_reassess', 'no_progress_reassess', 'force_finish', 'pass'] | forced tool_choice seen=[{'type': 'function', 'name': 'finish'}, {'type': 'function', 'name': 'finish'}]
+
+[FT08-c plain text twice] expected: nudge once then partial/no_finish_call
+   actual: status=partial stop=no_finish_call model_calls=2 tool_calls=0
+   tool errors=[]
+   controller/gate=['nudge_no_tool_call', 'annotated'] 
+
+[FT08-d provider error (after retries)] expected: status partial, stop api_error, empty answer
+   actual: status=partial stop=api_error model_calls=0 tool_calls=0
+   tool errors=[]
+   controller/gate=['api_error_stop'] | answer=''
+
+[FT08-e max_tool_calls=3] expected: forced finish, status from model unless gate problems
+   actual: status=complete stop=forced_finish:tool_call_budget model_calls=4 tool_calls=3
+   tool errors=[]
+   controller/gate=['force_finish', 'pass'] | choices=['auto', 'auto', 'auto', {'type': 'function', 'name': 'finish'}]
+   [FT08-f] dangling function_calls without output in next request: []
+
+[FT08-f repo budget then repo tool under forced finish] expected: every function_call must get an output
+   actual: status=complete stop=finish model_calls=4 tool_calls=2
+   tool errors=[('read_lines', 'too_large'), ('read_lines', 'too_large')]
+   controller/gate=['repair_requested', 'pass'] | choices=['auto', 'auto', 'auto', 'auto']
+
+[FT04-m clarify: model skips assess and reads] expected: controller rejects non-assess tool while assessment pending
+   actual: status=partial stop=forced_finish:model_call_budget model_calls=24 tool_calls=1
+   tool errors=[('read_lines', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool'), ('finish', 'unavailable_tool')]
+   controller/gate=['ticket_assessed', 'force_finish', 'pass', 'clarification_incomplete'] | choices=[{'type': 'function', 'name': 'assess_ticket'}, {'type': 'function', 'name': 'assess_ticket'}, {'type': 'function', 'name': 'ask_user'}]

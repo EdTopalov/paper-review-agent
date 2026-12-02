@@ -1,0 +1,54 @@
+
+===== m3-eval: 288 run rows, duplicates=[], run errors=0
+variant | judged | passes | pass% | crit | rec_mean | cov_mean | $/task | latency | steps | model_calls | tool_calls | in_tok | out_tok
+agent   | 72/72 | 58 | 80.6 | 4 | 1.79 | 84.4 | 0.00204 | 23.9 | 10.9 | 10.9 | 9.8 | 45447 | 1412
+clarify | 72/72 | 62 | 86.1 | 5 | 1.76 | 86.8 | 0.00223 | 25.0 | 12.8 | 12.8 | 11.8 | 54623 | 1482
+callers | 72/72 | 64 | 88.9 | 1 | 1.76 | 85.8 | 0.00202 | 22.1 | 10.6 | 10.6 | 9.5 | 44864 | 1398
+verify  | 72/72 | 60 | 83.3 | 2 | 1.67 | 81.1 | 0.00267 | 29.6 | 11.7 | 11.7 | 9.6 | 52564 | 2174
+  latest-row-is-error-but-success-exists hazards: 0 | slots with >1 successful judgment: 0
+  passes with status!=complete: 6 Counter({'partial': 5, 'needs_clarification': 1})
+  passes with forced_finish: 0; passes with recommendation==0: 0; rec==1: 46
+  ambiguous-task runs: 24; passes: 13; passes WITHOUT clarification_ok: 10
+  all runs status: Counter({'complete': 280, 'partial': 6, 'needs_clarification': 2}); partial runs that pass: 5
+  trace vs row mismatches: {} []
+  mech agent {'find_callers_calls': 0, 'runs_with_find_callers': 0, 'assess': 0, 'ask_user_runs': 3, 'review_requested': 0, 'review_completed': 0, 'gate_repairs': 7, 'gate_annotated': 0, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 3}
+  mech clarify {'find_callers_calls': 0, 'runs_with_find_callers': 0, 'assess': 72, 'ask_user_runs': 0, 'review_requested': 0, 'review_completed': 0, 'gate_repairs': 4, 'gate_annotated': 0, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 0}
+  mech callers {'find_callers_calls': 6, 'runs_with_find_callers': 6, 'assess': 0, 'ask_user_runs': 2, 'review_requested': 0, 'review_completed': 0, 'gate_repairs': 7, 'gate_annotated': 0, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 2}
+  mech verify {'find_callers_calls': 0, 'runs_with_find_callers': 0, 'assess': 0, 'ask_user_runs': 1, 'review_requested': 72, 'review_completed': 72, 'gate_repairs': 5, 'gate_annotated': 0, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 1}
+  agent    per-repetition pass%: [87.5, 83.3, 70.8]
+  clarify  per-repetition pass%: [83.3, 87.5, 87.5]
+  callers  per-repetition pass%: [87.5, 95.8, 83.3]
+  verify   per-repetition pass%: [79.2, 83.3, 87.5]
+
+===== m3-replication: 288 run rows, duplicates=[], run errors=0
+variant | judged | passes | pass% | crit | rec_mean | cov_mean | $/task | latency | steps | model_calls | tool_calls | in_tok | out_tok
+agent   | 72/72 | 57 | 79.2 | 3 | 1.67 | 80.9 | 0.00187 | 19.9 | 10.2 | 10.2 | 9.1 | 39825 | 1263
+clarify | 72/72 | 57 | 79.2 | 6 | 1.67 | 84.8 | 0.00220 | 23.1 | 12.2 | 12.2 | 11.2 | 52087 | 1496
+callers | 72/72 | 58 | 80.6 | 3 | 1.71 | 84.7 | 0.00208 | 21.2 | 10.7 | 10.7 | 9.5 | 45844 | 1440
+verify  | 72/72 | 52 | 72.2 | 2 | 1.71 | 79.7 | 0.00261 | 27.5 | 11.4 | 11.4 | 9.3 | 50547 | 2134
+  latest-row-is-error-but-success-exists hazards: 0 | slots with >1 successful judgment: 0
+  passes with status!=complete: 5 Counter({'partial': 4, 'needs_clarification': 1})
+  passes with forced_finish: 0; passes with recommendation==0: 0; rec==1: 44
+  ambiguous-task runs: 24; passes: 9; passes WITHOUT clarification_ok: 8
+  all runs status: Counter({'complete': 279, 'partial': 5, 'needs_clarification': 4}); partial runs that pass: 4
+  trace vs row mismatches: {} []
+  mech agent {'find_callers_calls': 0, 'runs_with_find_callers': 0, 'assess': 0, 'ask_user_runs': 0, 'review_requested': 0, 'review_completed': 0, 'gate_repairs': 1, 'gate_annotated': 0, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 0}
+  mech clarify {'find_callers_calls': 0, 'runs_with_find_callers': 0, 'assess': 72, 'ask_user_runs': 0, 'review_requested': 0, 'review_completed': 0, 'gate_repairs': 7, 'gate_annotated': 0, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 0}
+  mech callers {'find_callers_calls': 3, 'runs_with_find_callers': 3, 'assess': 0, 'ask_user_runs': 2, 'review_requested': 0, 'review_completed': 0, 'gate_repairs': 7, 'gate_annotated': 0, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 2}
+  mech verify {'find_callers_calls': 0, 'runs_with_find_callers': 0, 'assess': 0, 'ask_user_runs': 3, 'review_requested': 72, 'review_completed': 72, 'gate_repairs': 4, 'gate_annotated': 1, 'zero_citation_answers': 0, 'ask_user_runs_on_ambiguous': 3}
+  agent    per-repetition pass%: [75.0, 87.5, 75.0]
+  clarify  per-repetition pass%: [83.3, 75.0, 79.2]
+  callers  per-repetition pass%: [87.5, 79.2, 75.0]
+  verify   per-repetition pass%: [75.0, 66.7, 75.0]
+
+===== POOLED (A+B)
+agent    pooled 115/144 = 79.9% | 6 repetitions: mean 79.9 sd 7.2 range 70.8-87.5 | A-vs-B slot flips 17/72 = 24%
+clarify  pooled 119/144 = 82.6% | 6 repetitions: mean 82.6 sd 4.9 range 75.0-87.5 | A-vs-B slot flips 11/72 = 15%
+callers  pooled 122/144 = 84.7% | 6 repetitions: mean 84.7 sd 7.3 range 75.0-95.8 | A-vs-B slot flips 14/72 = 19%
+verify   pooled 112/144 = 77.8% | 6 repetitions: mean 77.8 sd 7.3 range 66.7-87.5 | A-vs-B slot flips 16/72 = 22%
+clarify  vs agent: paired task diff +2.8 pp, bootstrap95 [-6.2, +11.8], tasks better/worse/same 8/5/11, two-sided sign-test p=0.581
+callers  vs agent: paired task diff +4.9 pp, bootstrap95 [-2.1, +12.5], tasks better/worse/same 7/3/14, two-sided sign-test p=0.344
+verify   vs agent: paired task diff -2.1 pp, bootstrap95 [-7.6, +3.5], tasks better/worse/same 4/6/14, two-sided sign-test p=0.754
+ranking in run A: ['callers', 'clarify', 'verify', 'agent']
+ranking in run B: ['callers', 'agent', 'clarify', 'verify']
+leave-one-task-out: callers<=agent in 0 of 24 omissions

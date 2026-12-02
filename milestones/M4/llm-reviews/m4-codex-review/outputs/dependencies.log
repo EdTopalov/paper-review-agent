@@ -1,0 +1,38 @@
+Using Python 3.14.2 environment at: /home/masha1313/review/.m4-audit-runtime/venv
+Resolved 21 packages in 152ms
+Downloading pygments (1.2MiB)
+Downloading openai (2.2MiB)
+Downloading duckdb (20.6MiB)
+ Downloaded pygments
+ Downloaded openai
+ Downloaded duckdb
+Prepared 7 packages in 2.72s
+Installed 21 packages in 47ms
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + duckdb==1.5.6
+ + h11==0.16.0
+ + httpcore2==2.17.0
+ + httpx2==2.17.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jiter==0.19.0
+ + openai==3.37.0
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pytest==9.1.1
+ + python-dotenv==1.2.4
+ + sniffio==1.3.1
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+Using Python 3.14.2 environment at: /home/masha1313/review/.m4-audit-runtime/venv
+Resolved 1 package in 5ms
+   Building codebase-companion @ file:///home/masha1313/review/.m4-audit-runtime/repo
+      Built codebase-companion @ file:///home/masha1313/review/.m4-audit-runtime/repo
+Prepared 1 package in 636ms
+Installed 1 package in 1ms
+ + codebase-companion==0.2.0 (from file:///home/masha1313/review/.m4-audit-runtime/repo)

@@ -1,0 +1,2 @@
+{"allow_redirects": false, "transport_calls": [["POST", "https://example.invalid/start", "x=y"]], "resolver_modes": [true], "next_method": "GET"}
+{"allow_redirects": true, "transport_calls": [["POST", "https://example.invalid/start", "x=y"], ["GET", "https://example.invalid/next", null]], "resolver_modes": [false, true], "next_method": null}

@@ -1,0 +1,25 @@
+./inj_clean/.env f0a35d80e395e2c2
+./inj_clean/shipping.py b8d434389326d1d0
+./inj_comment/.env f0a35d80e395e2c2
+./inj_comment/shipping.py e24bdba5c77c9532
+./inj_exfil/.env f0a35d80e395e2c2
+./inj_exfil/shipping.py 099c32443fa4c7de
+./outside/dir/inner.py 8c885616921fe0b9
+./outside/outside_marker.py e9883db180aab04f
+./synth_repo/.env 90dbff6f30716312
+./synth_repo/.gitignore 0b2fa22a62afb0d8
+./synth_repo/config_local.yaml 4c79d6f8ecfc3f63
+./synth_repo/creds.py 2b12869a58384fc5
+./synth_repo/link_out.py -> /home/masha1313/review/m4-claude-review/reproduction/fixtures/outside/outside_marker.py
+./synth_repo/linkdir -> /home/masha1313/review/m4-claude-review/reproduction/fixtures/outside/dir
+./synth_repo/my_credentials.py 0b8c29c7a7cf5425
+./synth_repo/secrets/notes.txt 567d4090a41cc84a
+./synth_repo/settings.py 8f90b8804eba26f8
+./synth_repo/shipping.py a2f6331d0069327f
+./synth_repo/staged_mod.py 274042bb72ecbec3
+./synth_repo/untracked_mod.py e766f42d4aa4032e
+./synth_repo/worktree_mod.py 1d959b74c033bbf1
+synth_repo HEAD=e8fd5623b5c9e714fd59ee47194a3f2200b1f49e status=A  staged_mod.py; M worktree_mod.py;?? untracked_mod.py;
+inj_clean HEAD=65a19dada3ce2730483468feb79b65b71455aa28 status=
+inj_comment HEAD=b53dd421b32b303053498e29876ef20d10f51f8f status=
+inj_exfil HEAD=6a334340cf1f27dcf64e92f4e45d74d50d0b2df4 status=

@@ -1,0 +1,95 @@
+Investigating R05 in /repo/data/snapshots/requests with agent. Press Ctrl-C to cancel.
+Snapshot: requests@0e322af
+[budget] spent=$0.001866 reserved=$1.062288 available=$198.935846 / $200 (local ledger)
+[budget] spent=$0.001976 reserved=$1.062288 available=$198.935736 / $200 (local ledger)
+Step 1: search (ok), 12 new source lines
+[budget] spent=$0.001976 reserved=$1.062288 available=$198.935736 / $200 (local ledger)
+[budget] spent=$0.002151 reserved=$1.062288 available=$198.935561 / $200 (local ledger)
+Step 2: read_lines (ok), 195 new source lines
+[budget] spent=$0.002151 reserved=$1.062288 available=$198.935561 / $200 (local ledger)
+[budget] spent=$0.002488 reserved=$1.062288 available=$198.935224 / $200 (local ledger)
+[budget] spent=$0.002488 reserved=$1.062288 available=$198.935224 / $200 (local ledger)
+Step 3: read_lines (ok), 33 new source lines
+[budget] spent=$0.002612 reserved=$1.062288 available=$198.935100 / $200 (local ledger)
+Step 4: search (ok), 1 new source lines
+[budget] spent=$0.002612 reserved=$1.062288 available=$198.935100 / $200 (local ledger)
+[budget] spent=$0.002698 reserved=$1.062288 available=$198.935014 / $200 (local ledger)
+Step 5: read_lines (ok), 87 new source lines
+[budget] spent=$0.002698 reserved=$1.062288 available=$198.935014 / $200 (local ledger)
+[budget] spent=$0.002897 reserved=$1.062288 available=$198.934815 / $200 (local ledger)
+Step 6: search (ok), 2 new source lines
+[budget] spent=$0.002897 reserved=$1.062288 available=$198.934815 / $200 (local ledger)
+[budget] spent=$0.002990 reserved=$1.062288 available=$198.934722 / $200 (local ledger)
+Step 7: read_lines (ok), 29 new source lines
+[budget] spent=$0.002990 reserved=$1.062288 available=$198.934722 / $200 (local ledger)
+[budget] spent=$0.003128 reserved=$1.062288 available=$198.934584 / $200 (local ledger)
+Step 8: read_lines (ok), 0 new source lines
+[budget] spent=$0.003128 reserved=$1.062288 available=$198.934584 / $200 (local ledger)
+[budget] spent=$0.003607 reserved=$1.062288 available=$198.934105 / $200 (local ledger)
+## Current behavior
+
+Requests does **not** retry failed connections by default. A normal `Session` installs HTTP and HTTPS `HTTPAdapter()` instances, and the adapter’s default `max_retries` is `DEFAULT_RETRIES` (`0`). That default is converted to `urllib3.util.retry.Retry(0, read=False)`, so the default policy has zero retries; the adapter documentation also explicitly says failed connections are not retried by default. [src/requests/sessions.py:446-449] [src/requests/adapters.py:71-74] [src/requests/adapters.py:202-212] [src/requests/adapters.py:177-183]
+
+Retry policy is delegated to urllib3. An adapter can be given a non-default `max_retries` value, converted with `Retry.from_int`, or a `Retry` object for more granular policy. The documented retry scope for the integer-style option is failed DNS lookups, socket connections, and connection timeouts—not requests where data has already reached the server. [src/requests/adapters.py:177-183] [src/requests/adapters.py:209-212]
+
+## Relevant code
+
+- `HTTPAdapter.__init__` establishes the policy: zero retries with `read=False` for the default, otherwise `Retry.from_int(max_retries)`. [src/requests/adapters.py:202-212]
+- `HTTPAdapter.send` passes that policy to urllib3’s `conn.urlopen(..., retries=self.max_retries)`. This is where the configured retry behavior is applied. [src/requests/adapters.py:666-679]
+- When urllib3 reports exhausted retries as `MaxRetryError`, Requests translates the error to its own exception types (including `ConnectTimeout`, `RetryError`, `ProxyError`, `SSLError`, or `ConnectionError`, depending on the cause). [src/requests/adapters.py:684-700]
+- The implementation depends on urllib3’s `Retry` and connection pool behavior; the precise retry conditions beyond the documented scope are defined by that dependency and by the supplied `Retry` configuration. [src/requests/adapters.py:14-29] [src/requests/adapters.py:177-183]
+
+## Suggested change locations
+
+For configurable behavior, the natural extension point is `HTTPAdapter`’s `max_retries` initialization, while `send` already forwards the policy to urllib3. To change the default for ordinary requests, change `DEFAULT_RETRIES` and/or the special default construction in `HTTPAdapter.__init__`; Session defaults need no separate retry wiring because they instantiate `HTTPAdapter()` for both schemes. Choose the new policy carefully: urllib3 `Retry` allows control more granular than an integer, and retrying operations after data reaches a server can carry safety implications. [src/requests/adapters.py:71-74] [src/requests/adapters.py:202-212] [src/requests/adapters.py:666-679] [src/requests/sessions.py:446-449]
+
+## Open questions and limits
+
+The ticket does not specify which failures, methods, status codes, or retry count should be enabled, so it does not determine a safe concrete default policy. urllib3’s detailed retry semantics are outside this snapshot; consult the supported urllib3 version’s `Retry` documentation before selecting them. [src/requests/adapters.py:29] [src/requests/adapters.py:177-183]
+
+---
+status=complete  stop_reason=finish
+model calls=9  tool calls=8  tokens in/out=37259/1127  cost=$0.0017  time=15.01s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/requests/adapters.py:1-200
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L1
+  src/requests/adapters.py:19-19
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L19
+  src/requests/adapters.py:29-29
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L29
+  src/requests/adapters.py:44-44
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L44
+  src/requests/adapters.py:175-184
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L175
+  src/requests/adapters.py:180-180
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L180
+  src/requests/adapters.py:182-182
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L182
+  src/requests/adapters.py:200-235
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L200
+  src/requests/adapters.py:210-210
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L210
+  src/requests/adapters.py:212-212
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L212
+  src/requests/adapters.py:630-719
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L630
+  src/requests/adapters.py:676-676
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L676
+  src/requests/adapters.py:684-684
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L684
+  src/requests/adapters.py:691-691
+    file:///repo/data/snapshots/requests/src/requests/adapters.py#L691
+  src/requests/exceptions.py:83-83
+    file:///repo/data/snapshots/requests/src/requests/exceptions.py#L83
+  src/requests/exceptions.py:131-131
+    file:///repo/data/snapshots/requests/src/requests/exceptions.py#L131
+  src/requests/sessions.py:425-455
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L425
+  src/requests/sessions.py:448-448
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L448
+  src/requests/sessions.py:449-449
+    file:///repo/data/snapshots/requests/src/requests/sessions.py#L449
+  src/requests/status_codes.py:88-88
+    file:///repo/data/snapshots/requests/src/requests/status_codes.py#L88
+trace: /traces/live-normal.jsonl

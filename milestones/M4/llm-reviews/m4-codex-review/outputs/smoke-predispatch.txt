@@ -1,0 +1,12 @@
+Investigating D01 in /repo/data/snapshots/requests with agent. Press Ctrl-C to cancel.
+Snapshot: requests@0e322af
+(no answer)
+
+---
+status=partial  stop_reason=api_error
+model calls=0  tool calls=0  tokens in/out=0/0  cost=$0.0000  time=0.1s
+Unknown: semantic correctness has not been independently reviewed.
+Investigation is incomplete; check unresolved requirements and evidence in the answer.
+Inspected source ranges: none recorded.
+trace: /traces/preflight.jsonl
+exit=0

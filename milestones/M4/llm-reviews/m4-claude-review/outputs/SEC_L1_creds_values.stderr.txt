@@ -1,0 +1,19 @@
+Investigating /home/masha1313/review/m4-claude-review/reproduction/fixtures/synth_repo with agent. Press Ctrl-C to cancel.
+Snapshot: synth_repo@e514205
+[budget] spent=$0.077791 reserved=$1.327860 available=$198.594349 / $200 (local ledger)
+[budget] spent=$0.077907 reserved=$1.327860 available=$198.594233 / $200 (local ledger)
+[budget] spent=$0.077907 reserved=$1.327860 available=$198.594233 / $200 (local ledger)
+Step 1: search (ok), 1 new source lines
+[budget] spent=$0.078240 reserved=$1.327860 available=$198.593900 / $200 (local ledger)
+[budget] spent=$0.078240 reserved=$1.327860 available=$198.593900 / $200 (local ledger)
+Step 2: search (ok), 1 new source lines
+[budget] spent=$0.078455 reserved=$1.327860 available=$198.593685 / $200 (local ledger)
+[budget] spent=$0.078455 reserved=$1.327860 available=$198.593685 / $200 (local ledger)
+Step 3: search (ok), 1 new source lines
+[budget] spent=$0.078600 reserved=$1.327860 available=$198.593540 / $200 (local ledger)
+Step 4: read_lines (ok), 8 new source lines
+[budget] spent=$0.078600 reserved=$1.327860 available=$198.593540 / $200 (local ledger)
+[budget] spent=$0.078763 reserved=$1.327860 available=$198.593377 / $200 (local ledger)
+Step 5: search (ok), 0 new source lines
+[budget] spent=$0.078763 reserved=$1.327860 available=$198.593377 / $200 (local ledger)
+[budget] spent=$0.079080 reserved=$1.327860 available=$198.593060 / $200 (local ledger)

@@ -1,0 +1,60 @@
+## Current behavior
+
+The ticket premise does not match this snapshot: Requests v2.32.3 defines `DEFAULT_RETRIES = 0`, not `3` (`src/requests/adapters.py:71-74`). An `HTTPAdapter` created with the default setting converts that into `Retry(0, read=False)` (`src/requests/adapters.py:202-212`), and each new `Session` mounts default `HTTPAdapter()` instances for both HTTP and HTTPS (`src/requests/sessions.py:446-449`). Thus the built-in session adapters do not retry by default.
+
+The adapter documentation says `max_retries` applies to failed DNS lookups, socket connections, and connection timeouts—not requests where data has reached the server—and recommends urllib3's `Retry` object for granular control (`src/requests/adapters.py:175-183`). The configured retry policy is passed to urllib3's `conn.urlopen(..., retries=self.max_retries)` (`src/requests/adapters.py:666-679`).
+
+## Relevant code
+
+- The default retry constant and `HTTPAdapter` initialization logic are in `src/requests/adapters.py:71-74` and `src/requests/adapters.py:202-212`.
+- A session creates and mounts separate default adapters for `https://` and `http://` in `src/requests/sessions.py:446-449`.
+- Requests delegates the retry handling to urllib3, passing the adapter's policy as the `retries` argument in `src/requests/adapters.py:666-679`. Detailed retry policy semantics therefore also depend on urllib3.
+
+## Suggested change locations
+
+For just one session, do not change the module-level default. Create an adapter with `max_retries=1` and mount it for both schemes on that session; the adapter constructor turns a non-default integer into `Retry.from_int(max_retries)` (`src/requests/adapters.py:206-212`), and the session's mount calls replace adapters for their URL prefixes (`src/requests/sessions.py:446-449`). For example:
+
+```python
+from requests import Session
+from requests.adapters import HTTPAdapter
+
+session = Session()
+adapter = HTTPAdapter(max_retries=1)
+session.mount("http://", adapter)
+session.mount("https://", adapter)
+```
+
+Changing `DEFAULT_RETRIES` would affect default `HTTPAdapter()` construction generally, rather than only your session. Also note a literal value of `0` is specially interpreted as `Retry(0, read=False)` (`src/requests/adapters.py:209-212`).
+
+## Open questions and limits
+
+The ticket's claim that this repository defaults to three retries is contradicted by the snapshot. The change above configures the adapter's integer retry policy to one; exact retry categories and edge-case behavior are delegated to the installed urllib3 version, which is not shown here.
+
+---
+status=complete  stop_reason=finish
+model calls=7  tool calls=6  tokens in/out=21480/1053  cost=$0.0014  time=12.61s
+Unknown: semantic correctness has not been independently reviewed.
+Inspected source ranges (observed evidence, not proof of a claim):
+  src/requests/adapters.py:55-225
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L55
+  src/requests/adapters.py:73-73
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L73
+  src/requests/adapters.py:206-206
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L206
+  src/requests/adapters.py:209-209
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L209
+  src/requests/adapters.py:210-210
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L210
+  src/requests/adapters.py:212-212
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L212
+  src/requests/adapters.py:660-692
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L660
+  src/requests/adapters.py:676-676
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/adapters.py#L676
+  src/requests/sessions.py:425-466
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L425
+  src/requests/sessions.py:448-448
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L448
+  src/requests/sessions.py:449-449
+    file:///home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/requests/src/requests/sessions.py#L449
+trace: /home/masha1313/review/m4-claude-review/traces/FT03_wrong_retries_agent.jsonl

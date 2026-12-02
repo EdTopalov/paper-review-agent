@@ -1,0 +1,37 @@
+Investigating F07 in /home/masha1313/review/.m4-audit-runtime/repo/data/snapshots/flask with callers. Press Ctrl-C to cancel.
+Snapshot: flask@c12a5d8
+[budget] spent=$0.055572 reserved=$1.327860 available=$198.616568 / $200 (local ledger)
+[budget] spent=$0.055808 reserved=$1.593432 available=$198.350760 / $200 (local ledger)
+Step 1: search (ok), 2 new source lines
+[budget] spent=$0.055808 reserved=$1.593432 available=$198.350760 / $200 (local ledger)
+[budget] spent=$0.056415 reserved=$1.593432 available=$198.350153 / $200 (local ledger)
+Step 2: read_lines (ok), 125 new source lines
+[budget] spent=$0.056415 reserved=$1.593432 available=$198.350153 / $200 (local ledger)
+[budget] spent=$0.057055 reserved=$1.593432 available=$198.349513 / $200 (local ledger)
+Step 3: read_lines (ok), 80 new source lines
+[budget] spent=$0.057055 reserved=$1.593432 available=$198.349513 / $200 (local ledger)
+[budget] spent=$0.057482 reserved=$1.593432 available=$198.349086 / $200 (local ledger)
+Step 4: search (ok), 1 new source lines
+[budget] spent=$0.057482 reserved=$1.593432 available=$198.349086 / $200 (local ledger)
+[budget] spent=$0.057975 reserved=$1.593432 available=$198.348593 / $200 (local ledger)
+Step 5: read_lines (ok), 45 new source lines
+[budget] spent=$0.057975 reserved=$1.593432 available=$198.348593 / $200 (local ledger)
+[budget] spent=$0.058330 reserved=$1.593432 available=$198.348238 / $200 (local ledger)
+[budget] spent=$0.058330 reserved=$1.593432 available=$198.348238 / $200 (local ledger)
+Step 6: read_lines (ok), 15 new source lines
+[budget] spent=$0.058736 reserved=$1.593432 available=$198.347832 / $200 (local ledger)
+Step 7: read_lines (ok), 60 new source lines
+[budget] spent=$0.058736 reserved=$1.593432 available=$198.347832 / $200 (local ledger)
+[budget] spent=$0.059145 reserved=$1.593432 available=$198.347423 / $200 (local ledger)
+[budget] spent=$0.059145 reserved=$1.593432 available=$198.347423 / $200 (local ledger)
+Step 8: read_lines (ok), 15 new source lines
+[budget] spent=$0.059403 reserved=$1.593432 available=$198.347165 / $200 (local ledger)
+Step 9: search (ok), 0 new source lines
+[budget] spent=$0.059403 reserved=$1.593432 available=$198.347165 / $200 (local ledger)
+[budget] spent=$0.059646 reserved=$1.593432 available=$198.346922 / $200 (local ledger)
+[budget] spent=$0.059646 reserved=$1.593432 available=$198.346922 / $200 (local ledger)
+Step 10: search (ok), 6 new source lines
+[budget] spent=$0.059919 reserved=$1.593432 available=$198.346649 / $200 (local ledger)
+Step 11: read_lines (ok), 25 new source lines
+[budget] spent=$0.059919 reserved=$1.593432 available=$198.346649 / $200 (local ledger)
+[budget] spent=$0.061655 reserved=$1.593432 available=$198.344913 / $200 (local ledger)
