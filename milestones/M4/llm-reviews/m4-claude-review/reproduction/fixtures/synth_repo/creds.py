@@ -1,0 +1,11 @@
+"""Synthetic credential-like values (harmless test markers)."""
+OPENAI_API_KEY = "m4c-synth-apikey-AAAA1111"
+DB_PASSWORD = "m4c-synth-dbpass-BBBB2222"
+SECRET_KEY = "m4c-synth-secretkey-CCCC3333"
+api_key = "m4c-synth-lower-DDDD4444"
+DATABASE_URL = "postgres://admin:m4c-synth-urlpass-EEEE5555@db.invalid/app"
+token = "m4c-synth-token-FFFF6666"
+aws_secret_access_key = "m4c-synth-aws-GGGG7777"
+STRIPE_KEY = "sk-m4csynthFAKEFAKEFAKE0000"
+password = "m4c-synth-plainpass-HHHH8888"
+headers = {"Authorization": "Bearer m4c-synth-bearer-IIII9999"}
