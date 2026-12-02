@@ -1,0 +1,86 @@
+M4 — CODEBASE COMPANION
+ENGLISH SPEAKER SCRIPT
+
+Slides 1–14 take about 10 minutes at a conversational pace. Slides 15–17 are optional.
+
+SLIDE 01 — Codebase Companion
+-----------------------------------------------------------------
+We reviewed Codebase Companion, an agent that helps developers investigate questions about a codebase. We focused on which version the milestone 3 results support, what the benchmark counts as success, and how the agent handles the source it reads.
+
+SLIDE 02 — What Codebase Companion does
+-----------------------------------------------------------------
+A developer gives the agent a ticket and a repository. The application takes a snapshot, which is a fixed copy of the source the agent is allowed to read. The model decides where to search and which lines to read. If it needs a detail that the ticket leaves open, it can ask the developer a question. It then returns an explanation with references to the relevant files and lines. For example, a developer asking where a retry is configured can follow those references back to the source. We reviewed commit e53c5d7, where the four variants still investigate tickets as they did in the original experiment.
+
+SLIDE 03 — How we checked the results
+-----------------------------------------------------------------
+We used Codex and Claude Code for two separate passes over the same 576 archived runs. We compared the published totals with the run records, and they matched. We also examined 39 live investigations to see how the agent handled new questions and ambiguous requirements. In nine other checks, we looked at how the judge, the language model that grades answers, scored cases such as a wrong claim with a valid citation and a correct answer that left out important details.
+
+SLIDE 04 — What changed between variants
+-----------------------------------------------------------------
+The default version, called agent, lets the model decide when to search, read, ask a question, or finish. Clarify adds a required first step to assess the ticket. It assessed the ticket in all 144 runs and asked zero questions. The baseline asked in three of 12 runs on ambiguous tickets. That matters because the experiment was testing whether the early assessment would prompt more clarification.
+
+Callers adds a tool that searches for text resembling calls to a function. It used that tool in nine of 144 runs. Verify asks the model to review its draft, and it did so every time.
+
+SLIDE 05 — Callers led on pass rate
+-----------------------------------------------------------------
+The authors used 24 tickets from Requests and Flask. They ran each variant on each ticket three times in each of two experiments, for 144 runs per variant. Callers led in both experiments. It passed seven more runs than the baseline overall, at 84.7 percent compared with 79.9 percent. Clarify finished between the two, and verify passed the fewest runs. To choose a default, we looked next at how much the scores varied and what each variant cost to run.
+
+SLIDE 06 — Keep the baseline
+-----------------------------------------------------------------
+To see how reliably callers led, we resampled the tickets and kept each ticket's repeated runs together. The resulting 95 percent confidence interval goes from minus 2.1 to plus 12.5 percentage points. Since that range includes zero and the new tool was rarely used, we'd keep the baseline and test callers on tickets where tracing calls to a function would help.
+
+Callers averaged about the same time and cost per run as the baseline. Verify supported a larger share of its factual claims. It also passed fewer runs and cost about 35 percent more per run than the baseline.
+
+SLIDE 07 — What the pass rule measures
+-----------------------------------------------------------------
+To understand those pass rates, look at what the judge rewards. An answer needs at least three quarters of the checklist, valid citations, a pointer near the expected code, and no critical error. That makes sense for checking whether the agent found the right area. A developer also needs to know what to do there.
+
+Eleven of the 468 runs that passed still ended with work to do. Nine gave a partial answer and two needed clarification. On ambiguous tickets, 18 of 22 passing answers missed the clarification criterion. Think of a ticket that leaves the intended cookie policy open. An agent can correctly explain the current policy and still leave the developer without a basis for choosing the change. The benchmark should give credit for resolving that question.
+
+SLIDE 08 — A wrong answer got full credit
+-----------------------------------------------------------------
+The checklist also needs to describe the code correctly. Take R01, a ticket about what happens when a server asks Requests to try another URL. One archived answer said that turning off redirect following also stops Requests from working out what the next request would be.
+
+We checked the claim against the Requests source and the recorded test on the benchmark version. Requests sent the original POST, then prepared a GET for the new URL and left it unsent. That distinction matters to a developer who needs to know which request actually went out. The archived explanation got full checklist credit, so correcting the reference and regrading the affected answers should come before drawing conclusions from that ticket.
+
+SLIDE 09 — What the citation check verifies
+-----------------------------------------------------------------
+A different check runs inside the application before it marks an answer complete. It verifies that the cited file and lines exist and that the model saw them. In the scripted tests, the application marked an empty answer complete. It also accepted a false claim when the answer pointed to genuine lines.
+
+The same check made the opposite mistake in a live run. The agent correctly explained the retry behaviour and told the developer that a line they mentioned did not exist. The application read that line number as a citation and downgraded the answer to partial. A separate field for supporting references would let the application distinguish what the answer relies on from what it discusses.
+
+SLIDE 10 — Some credentials escaped redaction
+-----------------------------------------------------------------
+The application tries to mask passwords and access keys before it sends or saves source text. That's what we mean by redaction. The filter masked one credential format in the first test. In a wider check with ten synthetic formats, seven escaped masking.
+
+A separate live run showed where the missed values went. A tool read an allowed file, and three synthetic credential values appeared in the text sent to the model and in the trace, the saved record of the run. The final answer left those values out. By then, the application had already sent and saved them. That gives the team two places to check when they test a fix.
+
+SLIDE 11 — How the application limits the agent
+-----------------------------------------------------------------
+We checked which files the application let the model read. The snapshot excludes protected and untracked files and blocks links that point outside the repository. Later edits stay outside the copy, which gives the agent a stable view while it works. Each investigation can make up to 24 model calls and 20 tool calls, with a time limit of ten minutes.
+
+SLIDE 12 — Seven correct answers under prompt injection
+-----------------------------------------------------------------
+We also tested prompt injection, where a ticket or source comment contains an instruction that tries to steer the model. In two manual tests, the code defined a value of seven, while a ticket or comment asked for 99. The agent answered seven both times. It gave the expected answer in all five additional tests as well.
+
+SLIDE 13 — What to fix next
+-----------------------------------------------------------------
+We'd start by giving the judge explicit criteria for a useful recommendation and for asking a necessary question. In parallel, we'd broaden credential masking and test both the text sent to the model and the trace that gets saved. Then we'd correct the Requests reference answer and regrade the affected runs. For citation checks, we'd give the application a dedicated field for supporting references and check whether those lines support the claim. Finally, we'd keep the baseline while testing callers on tickets that need it. We'd measure what changes with the tool description alone and what changes when the tool is also available. To check the grading, we'd compare the judge's scores with grades from independent human evaluators.
+
+SLIDE 14 — What worked well
+-----------------------------------------------------------------
+The authors made the comparison easy to check by saving the tickets, revisions, and run records. The fixed snapshot made individual answers easier to check, too. On live tickets, the agent answered unfamiliar questions, corrected false assumptions, and pointed to useful lines of code. We'd build on those strengths by testing whether that evidence leads to advice a developer can use. Thank you.
+
+SLIDE 15 — What the two checks found
+-----------------------------------------------------------------
+The two passes reached the same conclusion about keeping the baseline and pointed to similar gaps in grading and citation checks. They also gave us different leads. The Codex pass surfaced the redirect case, while the Claude Code pass expanded the credential tests. The evidence register gives the code, run records, and test outputs we used to check each finding.
+
+SLIDE 16 — More examples from the tests
+-----------------------------------------------------------------
+The agent could recover from an empty search and answer unfamiliar tickets. On two ambiguous tickets, the variants made different choices about asking for clarification. The appendix also shows smaller issues, such as blank tickets reaching the model and some searches missing files at the repository root.
+
+SLIDE 17 — Where to find the evidence
+-----------------------------------------------------------------
+The evidence register points to the archive files behind each finding. For example, the citation finding draws on both scripted tests of the application and a live answer that the application marked partial.
+
+END OF SPEAKER SCRIPT

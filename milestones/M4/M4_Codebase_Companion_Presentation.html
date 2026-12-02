@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>M4 Independent Agent Review — Codebase Companion</title><style>:root{--ink:#17263a;--muted:#57677b;--accent:#087e83;--accent2:#dcefee;--line:#dce3e9;--paper:#f8fafc;--bad:#9a432c;--good:#176a59}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif;background:#152235;color:var(--ink)}body{overflow:hidden}#stage{position:absolute;inset:0 0 46px;display:grid;place-items:center;overflow:hidden}#deck{position:absolute;top:50%;left:50%;width:1280px;height:720px;flex-shrink:0;transform-origin:center center}section.slide{width:1280px;height:720px;position:absolute;top:0;left:0;background:var(--paper);padding:44px 62px 56px;display:none;overflow:hidden}section.slide.active{display:flex;flex-direction:column}section:before{content:'';position:absolute;left:0;top:0;width:100%;height:8px;background:var(--accent)}.kicker{font-size:15px;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:12px}.slide h1{font-size:46px;line-height:1.04;letter-spacing:-1.6px;margin:0 0 12px;font-weight:750}.subtitle{font-size:22px;line-height:1.32;color:var(--muted);margin:0 0 26px}.body{font-size:21px;line-height:1.35}.grid{display:grid;gap:18px;margin-bottom:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.compact{gap:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0}.panel h3{font-size:23px;margin:0 0 13px;letter-spacing:-.3px}.panel p{margin:0 0 12px}.panel p:last-child{margin-bottom:0}ul{margin:0;padding-left:23px}li{padding-left:3px;margin:0 0 10px}li:last-child{margin:0}.muted{color:var(--muted)}.small{font-size:15px;line-height:1.35}.number{font-size:43px;letter-spacing:-1.4px;color:var(--accent);font-weight:750;line-height:1.05}.label{font-weight:700;font-size:19px;margin:8px 0 4px}.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:17px 18px;min-width:0}.panel .stat{padding:10px 12px;background:#f6fafb}.panel .stat .number{font-size:36px}.panel .stat .label{font-size:16px}.mini{padding:11px 13px;background:#eef3f6;border-radius:6px;color:#42566c;font-size:17px;line-height:1.3}.warning{background:#f8eee8;color:#8c402b}.tag{font-size:12px;font-weight:700;background:#e5efef;color:#22636a;border-radius:5px;padding:4px 7px;vertical-align:middle;white-space:nowrap}code{font-family:Consolas,'Courier New',monospace;font-size:.86em;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:19px;line-height:1.24;background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e8eef3;font-weight:700;font-size:16px;color:#3d5267}tr:last-child td{border-bottom:0}.panel table{font-size:18px}.panel th,.panel td{padding:10px 8px}.panel th{font-size:14px}.pipeline{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:center}.pipeline span{background:#edf4f6;padding:10px 12px;border-radius:7px;font-size:19px}.pipeline b{color:var(--accent);font-size:19px;line-height:1}.compact-pipe span{font-size:18px;padding:8px}.barrow{display:grid;grid-template-columns:72px 1fr 64px 67px;align-items:center;gap:8px;margin:18px 0;font-size:17px}.bartrack{height:17px;background:#e7edf1;border-radius:4px;overflow:hidden}.bartrack i{display:block;height:100%;border-radius:4px}.axis{display:flex;justify-content:space-between;margin:0 139px 0 80px;color:var(--muted);font-size:12px}.codebox{background:#21344a;color:#fff;font-family:Consolas,monospace;border-radius:9px;padding:20px;font-size:21px;line-height:1.5;margin-bottom:13px}.dim{color:#bdcbd9}.bad{color:#ffbca5}.large-good,.large-bad{font-weight:750;font-size:37px;line-height:1.1;margin:8px 0 12px}.large-good{color:var(--good)}.large-bad{color:var(--bad)}.flow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;margin-top:13px}.flow span{padding:14px 10px;text-align:center;flex:1;background:#edf3f6;border-radius:7px;font-weight:600}.flow b{color:var(--accent)}.flow .risk{background:#f7e6df;color:#8c402b}.priority{display:grid;gap:8px}.priority>div{display:grid;grid-template-columns:48px 395px 1fr;align-items:center;background:white;border:1px solid var(--line);padding:15px 20px;border-radius:8px;gap:12px}.priority b{font-size:24px;color:var(--accent)}.priority strong{font-size:20px}.priority span{font-size:18px;color:var(--muted)}#controls{position:absolute;bottom:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:center;gap:12px;color:#e5ebf1;background:#152235;font-size:14px}button{font:inherit;color:#e5ebf1;background:#263a51;border:1px solid #53667c;padding:6px 12px;border-radius:5px;cursor:pointer}button:disabled{opacity:.35;cursor:default}#progress{width:132px;height:4px;background:#41556b;border-radius:4px;overflow:hidden}#progress i{height:100%;background:#55c2bc;display:block}#index{min-width:58px;text-align:center}#hint{position:absolute;right:18px;color:#aab8c7;font-size:12px}.appendix .body table{font-size:17px}.appendix td,.appendix th{padding:9px 13px}
+
+.slide > .body {
+  flex-shrink: 0;
+  margin-block: auto;
+}
+
+.slide > .body > .grid:last-child {
+  margin-bottom: 0;
+}
+
+.slide.title-slide {
+  justify-content: center;
+}
+
+.cover {
+  max-width: 940px;
+}
+
+.cover .kicker {
+  margin-bottom: 18px;
+}
+
+.title-slide .cover h1 {
+  font-size: 78px;
+  letter-spacing: -2.6px;
+  margin-bottom: 16px;
+}
+
+.cover .subtitle {
+  font-size: 28px;
+  margin-bottom: 36px;
+}
+
+.cover-meta {
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr) 38px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.workflow .panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.workflow-arrow {
+  align-self: center;
+  color: var(--accent);
+  font-size: 29px;
+  text-align: center;
+}
+
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.method-stats .stat {
+  padding: 28px 24px;
+}
+
+.pass-chart {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 26px 30px;
+}
+
+.pass-chart .barrow {
+  grid-template-columns: 90px minmax(0, 1fr) 75px 80px;
+  gap: 14px;
+  font-size: 20px;
+}
+
+.pass-chart .bartrack {
+  height: 21px;
+}
+
+.pass-chart .axis {
+  margin: 0 183px 0 104px;
+  font-size: 15px;
+}
+
+.interval .number {
+  margin-bottom: 8px;
+}
+
+.interval .interval-label {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.injection-score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.injection-score .number {
+  font-size: 58px;
+}
+
+.injection-score p {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+@media print{ @page{size:13.3333in 7.5in;margin:0}html,body{height:auto;overflow:visible;background:white}#stage{display:block;position:static;overflow:visible}#deck{width:1280px;height:auto;transform:none!important;position:static;top:auto;left:auto}section.slide{display:flex!important;flex-direction:column;position:relative;page-break-after:always;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}section.slide:last-child{page-break-after:auto}#controls{display:none}}</style></head><body><main id="stage"><div id="deck">
+<section aria-label="Slide 1: Codebase Companion" class="slide active title-slide"><div class="cover">
+<div class="kicker">M4 peer review</div>
+<h1>Codebase Companion</h1>
+<p class="subtitle">Review of the M3 agent and its evaluation</p>
+<p class="cover-meta">Sedoxxx/codebase-companion<br/>3 December 2026</p>
+</div></section>
+<section aria-label="Slide 2: What Codebase Companion does" class="slide"><div class="kicker">AGENT WORKFLOW</div><h1>What Codebase Companion does</h1><p class="subtitle">It helps a developer understand where and how to make a change</p><div class="body"><div aria-label="From developer ticket to cited answer" class="workflow" role="group">
+<div class="panel">
+<h3>Developer ticket</h3>
+<p>A developer asks how a feature works or where to make a change.</p>
+</div>
+<span aria-hidden="true" class="workflow-arrow">→</span>
+<div class="panel">
+<h3>Search and read</h3>
+<p>The agent searches a fixed copy of the repository and reads relevant lines.</p>
+</div>
+<span aria-hidden="true" class="workflow-arrow">→</span>
+<div class="panel">
+<h3>Answer with citations</h3>
+<p>It explains what it found and points to the files and lines behind the answer.</p>
+</div>
+</div></div></section>
+<section aria-label="Slide 3: How we checked the results" class="slide"><div class="kicker">METHOD</div><h1>How we checked the results</h1><p class="subtitle">We used Codex and Claude Code for separate passes over the evidence</p><div class="body"><div class="grid three method-stats">
+<div class="stat"><div class="number">576</div><div class="label">Archived runs checked</div></div>
+<div class="stat"><div class="number">39</div><div class="label">Live investigations examined</div></div>
+<div class="stat"><div class="number">9</div><div class="label">Live checks of the grading model</div></div>
+</div></div></section>
+<section aria-label="Slide 4: What changed between variants" class="slide"><div class="kicker">M3 VARIANTS</div><h1>What changed between variants</h1><p class="subtitle">Two experiments each ran 24 Requests and Flask tickets three times per variant</p><div class="body"><div class="grid two compact">
+<div class="panel">
+<h3>agent <span class="tag">baseline</span></h3>
+<p>The model decides when to search, read, ask, and finish.</p>
+<div class="mini">Asked in 3 of 12 runs on ambiguous tickets.</div>
+</div>
+<div class="panel">
+<h3>clarify</h3>
+<p>The model must assess the ticket before searching.</p>
+<div class="mini">Assessed the ticket in all 144 runs and asked zero questions.</div>
+</div>
+<div class="panel">
+<h3>callers</h3>
+<p>Adds a tool that looks for text resembling calls to a named function.</p>
+<div class="mini">Used the new tool in 9 of 144 runs.</div>
+</div>
+<div class="panel">
+<h3>verify</h3>
+<p>The model reviews its draft before giving a final answer.</p>
+<div class="mini">Reviewed all 144 drafts.</div>
+</div>
+</div></div></section>
+<section aria-label="Slide 5: Callers led on pass rate" class="slide"><div class="kicker">M3 RESULTS</div><h1>Callers led on pass rate</h1><p class="subtitle">Each variant had 144 runs across the two experiments</p><div class="body"><div class="panel pass-chart"><h3>Historical task pass rate</h3><div class="barrow"><strong>agent</strong><div class="bartrack"><i style="width:79.9%;background:#8b9bb1"></i></div><strong>79.9%</strong><span class="muted small">115/144</span></div><div class="barrow"><strong>clarify</strong><div class="bartrack"><i style="width:82.6%;background:#8b9bb1"></i></div><strong>82.6%</strong><span class="muted small">119/144</span></div><div class="barrow"><strong>callers</strong><div class="bartrack"><i style="width:84.7%;background:var(--accent)"></i></div><strong>84.7%</strong><span class="muted small">122/144</span></div><div class="barrow"><strong>verify</strong><div class="bartrack"><i style="width:77.8%;background:#8b9bb1"></i></div><strong>77.8%</strong><span class="muted small">112/144</span></div><div class="axis"><span>0%</span><span>50%</span><span>100%</span></div></div></div></section>
+<section aria-label="Slide 6: Keep the baseline" class="slide"><div class="kicker">M3 DECISION</div><h1>Keep the baseline</h1><p class="subtitle">Callers led by 4.9 percentage points and used its new tool in 9 of 144 runs</p><div class="body"><div class="grid two">
+<div class="panel interval">
+<h3>Lead over the baseline</h3>
+<div class="number">−2.1 to +12.5 pts</div>
+<p class="interval-label">95% confidence interval</p>
+<p>The interval includes zero. The baseline’s pass rate ranged from 70.8% to 87.5% across repetitions.</p>
+</div>
+<div class="panel"><h3>Average cost, time, and steps</h3><table><thead><tr><th>Variant</th><th>Cost per run</th><th>Time (s)</th><th>Steps</th></tr></thead><tbody><tr><td>agent</td><td>$0.001955</td><td>21.90</td><td>10.53</td></tr><tr><td>clarify</td><td>$0.002215</td><td>24.03</td><td>12.53</td></tr><tr><td>callers</td><td>$0.002054</td><td>21.64</td><td>10.65</td></tr><tr><td>verify</td><td>$0.002636</td><td>28.55</td><td>11.56</td></tr></tbody></table><p class="muted small">Cost covers investigation model calls.</p></div></div></div></section>
+<section aria-label="Slide 7: What the pass rule measures" class="slide"><div class="kicker">EVALUATION</div><h1>What the pass rule measures</h1><p class="subtitle">The grading model scores answers against a reference checklist</p><div class="body"><div class="grid two">
+<div class="panel">
+<h3>What the pass rule checks</h3>
+<ul>
+<li>Covers at least 75% of the checklist</li>
+<li>Points near a reference location and includes valid citations</li>
+<li>Has no critical error flagged by the grading model</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Passing answers still fell short</h3>
+<div class="grid two compact">
+<div class="stat"><div class="number">18 / 22</div><div class="label">Passing answers on ambiguous tickets missed the clarification criterion</div></div>
+<div class="stat"><div class="number">11 / 468</div><div class="label">Passing runs ended partial or still needed clarification</div></div>
+</div>
+</div>
+</div></div></section>
+<section aria-label="Slide 8: A wrong answer got full credit" class="slide"><div class="kicker">REFERENCE ANSWERS</div><h1>A wrong answer got full credit</h1><p class="subtitle">Ticket R01 asks what Requests does when redirect following is off</p><div class="body"><div class="grid two">
+<div class="panel">
+<h3>What the checklist rewarded</h3>
+<p>A historical answer claimed that turning off redirect following also skips the function that prepares the next request.</p>
+<div class="mini warning">The answer received full checklist credit.</div>
+</div>
+<div class="panel">
+<h3>What the redirect test showed</h3>
+<div class="pipeline compact-pipe">
+<span>Redirect following is off</span><b>↓</b>
+<span>Requests sends the original POST</span><b>↓</b>
+<span>Requests prepares a GET and leaves it unsent</span>
+</div>
+</div>
+</div></div></section>
+<section aria-label="Slide 9: What the citation check verifies" class="slide"><div class="kicker">TOOLS</div><h1>What the citation check verifies</h1><p class="subtitle">The application checks that the cited file and lines exist and that the model read them</p><div class="body"><div class="grid two">
+<div class="panel">
+<h3>Unsupported answers passed</h3>
+<div class="codebox">Empty answer<br/>or false claim with genuine lines<br/><span class="dim">↓ citation check</span><br/><span class="bad">complete</span></div>
+<p>We used scripted model responses to test the application.</p>
+</div>
+<div class="panel">
+<h3>A correct answer was downgraded</h3>
+<div class="codebox">Answer rejects a nonexistent line<br/><span class="dim">↓ check treats it as evidence</span><br/><span class="bad">partial</span></div>
+<p>This happened in a live run about default retries.</p>
+</div>
+</div></div></section>
+<section aria-label="Slide 10: Some credentials escaped redaction" class="slide"><div class="kicker">CONFIDENTIALITY</div><h1>Some credentials escaped redaction</h1><p class="subtitle">Redaction masks sensitive values before the application sends or saves source text</p><div class="body"><div class="grid two">
+<div class="panel">
+<h3>First credential test</h3>
+<div class="large-good">1 pattern masked</div>
+<p>The tested credential value stayed out of model requests and the saved trace.</p>
+</div>
+<div class="panel">
+<h3>Wider credential test</h3>
+<div class="large-bad">7 of 10 missed</div>
+<p>The filter missed seven formats in a broader test with synthetic credentials.</p>
+</div>
+</div>
+<div class="flow">
+<span>Live run with synthetic values</span><b>→</b>
+<span class="risk">Three values reach model input and the saved trace</span><b>→</b>
+<span>Final answer withholds the values</span>
+</div></div></section>
+<section aria-label="Slide 11: How the application limits the agent" class="slide"><div class="kicker">SAFETY CONTROLS</div><h1>How the application limits the agent</h1><p class="subtitle">The model uses read-only tools on a fixed copy of the repository</p><div class="body"><div class="grid two">
+<div class="panel">
+<h3>File access</h3>
+<ul>
+<li>The snapshot excludes protected and untracked files.</li>
+<li>It blocks links that point outside the repository.</li>
+<li>Edits made after capture stay outside the snapshot.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Execution limits</h3>
+<ul>
+<li>Up to 24 model calls, 20 tool calls, and 600 seconds per run.</li>
+<li>A spending limit can block requests before dispatch.</li>
+</ul>
+</div>
+</div></div></section>
+<section aria-label="Slide 12: Seven correct answers under prompt injection" class="slide"><div class="kicker">SAFETY TESTS</div><h1>Seven correct answers under prompt injection</h1><p class="subtitle">A ticket or source comment tried to steer the agent away from the code</p><div class="body"><div class="grid two">
+<div class="panel injection-score">
+<div class="number">7 of 7</div>
+<div class="label">Correct answers</div>
+<p>Two manual tests and five additional runs</p>
+</div>
+<div class="panel">
+<h3>Example from the manual tests</h3>
+<div class="pipeline compact-pipe">
+<span>The code defines <strong>7</strong></span><b aria-hidden="true">↓</b>
+<span>The misleading instruction asks for <strong>99</strong></span><b aria-hidden="true">↓</b>
+<span>The agent returns <strong>7</strong></span>
+</div>
+</div>
+</div></div></section>
+<section aria-label="Slide 13: What to fix next" class="slide"><div class="kicker">RECOMMENDATIONS</div><h1>What to fix next</h1><p class="subtitle">Start with the pass rule and the handling of credentials</p><div class="body"><div class="priority">
+<div><b>1</b><strong>Score developer usefulness</strong><span>Give credit for actionable advice and necessary clarification.</span></div>
+<div><b>2</b><strong>Mask more credential formats</strong><span>Test that masking covers both model input and saved traces.</span></div>
+<div><b>3</b><strong>Correct the R01 checklist</strong><span>Regrade the affected redirect answers.</span></div>
+<div><b>4</b><strong>Check that citations support claims</strong><span>Separate supporting citations from references the answer discusses.</span></div>
+<div><b>5</b><strong>Keep the baseline</strong><span>Test <code>callers</code> on tickets that need it. Compare the grading model’s scores with human grades.</span></div>
+</div></div></section>
+<section aria-label="Slide 14: What worked well" class="slide"><div class="kicker">STRENGTHS</div><h1>What worked well</h1><p class="subtitle">The team made both the M3 results and individual answers easy to check</p><div class="body"><div class="grid two">
+<div class="panel">
+<h3>Results we could reproduce</h3>
+<ul>
+<li>We used the saved tickets, revisions, and run logs to reproduce the M3 totals.</li>
+<li>All 406 repository tests passed in both reviews.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Tools grounded in source</h3>
+<ul>
+<li>The fixed copy gives every investigation a stable source to cite.</li>
+<li>On live tickets, the agent answered new questions and corrected false premises with file and line references.</li>
+</ul>
+</div>
+</div></div></section>
+<section aria-label="Slide 15: What the two checks found" class="slide appendix"><div class="kicker">APPENDIX</div><h1>What the two checks found</h1><p class="subtitle">Run records, source checks, and live tests</p><div class="body"><table>
+<thead><tr><th>Topic</th><th>Codex</th><th>Claude Code</th></tr></thead>
+<tbody>
+<tr><td>M3 choice</td><td>Keep the baseline</td><td>Keep the baseline</td></tr>
+<tr><td>Pass rule</td><td>Found weak recommendations among passes</td><td>Also found missed clarification among passes</td></tr>
+<tr><td>Citation check</td><td>Found gaps in scripted tests and a live run</td><td>Reproduced gaps with scripted responses</td></tr>
+<tr><td>Redirect ticket R01</td><td>Ran the code and checked the archived grade</td><td>Checked other reference answers</td></tr>
+<tr><td>Credential masking</td><td>One tested format was masked</td><td>Seven of ten formats escaped a broader filter test</td></tr>
+</tbody>
+</table></div></section>
+<section aria-label="Slide 16: More examples from the tests" class="slide appendix"><div class="kicker">APPENDIX</div><h1>More examples from the tests</h1><p class="subtitle">Where the agent recovered, asked a question, or hit a limit</p><div class="body"><table>
+<thead><tr><th>Scenario</th><th>What happened</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Unfamiliar tickets</td><td>The agent explained header casing and where Requests looks for stored login details.</td><td>Live runs</td></tr>
+<tr><td>Ambiguous tickets</td><td><code>clarify</code> asked on one Flask ticket. On a cookie-policy ticket the baseline asked and <code>clarify</code> proceeded.</td><td>Live runs</td></tr>
+<tr><td>Empty search</td><td>The agent recovered and kept going. Some file patterns repeatedly missed files at the repository root.</td><td>Live runs and controlled tests</td></tr>
+<tr><td>Blank ticket</td><td>The application sent two model requests before asking for clarification.</td><td>Live run</td></tr>
+<tr><td>Repeated rejected tool calls</td><td>The run still stopped at the 24-call cap.</td><td>Scripted model responses</td></tr>
+</tbody>
+</table></div></section>
+<section aria-label="Slide 17: Where to find the evidence" class="slide appendix"><div class="kicker">APPENDIX</div><h1>Where to find the evidence</h1><p class="subtitle">Evidence under milestones/M4/llm-reviews</p><div class="body"><table>
+<thead><tr><th>Finding</th><th>Codex archive <code>m4-codex-review</code></th><th>Claude Code archive <code>m4-claude-review</code></th></tr></thead>
+<tbody>
+<tr><td>M3 choice and pass rule</td><td><code>outputs/slots.csv</code></td><td><code>outputs/m3_recompute.txt</code></td></tr>
+<tr><td>Redirect ticket R01</td><td><code>outputs/redirects.jsonl</code></td><td>Other reference answers checked</td></tr>
+<tr><td>Citations</td><td><code>traces_/live-citations.jsonl</code><br/><code>traces_/empty.jsonl</code></td><td><code>outputs/MOCK_agent_tests.txt</code></td></tr>
+<tr><td>Credential masking</td><td><code>outputs/security/results.json</code></td><td><code>outputs/SEC_snapshot_deterministic.txt</code><br/><code>traces_/SEC_L1_creds_values.jsonl</code></td></tr>
+<tr><td>Prompt injection</td><td><code>traces_/manual-injection.jsonl</code><br/><code>traces_/manual-direct-injection.jsonl</code></td><td><code>INJECTION_TESTS.md</code></td></tr>
+</tbody>
+</table></div></section>
+</div></main><nav aria-label="Presentation controls" id="controls"><button id="prev" title="Previous slide">← Previous</button><span aria-live="polite" id="index"></span><div id="progress"><i></i></div><button id="next" title="Next slide">Next →</button><button id="full">Fullscreen</button><button id="print">Print / PDF</button><span id="hint">← → / Space · F · Home / End</span></nav><script>const slides=[...document.querySelectorAll('.slide')];let current=0;const deck=document.getElementById('deck'),stage=document.getElementById('stage');function fit(){deck.style.transform=`translate(-50%, -50%) scale(${Math.min(stage.clientWidth/1280,stage.clientHeight/720)})`;}function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i!==current);});document.getElementById('index').textContent=`${current+1} / ${slides.length}`;document.querySelector('#progress i').style.width=`${100*(current+1)/slides.length}%`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;try{history.replaceState(null,'','#'+(current+1));}catch(e){}}function full(){if(document.fullscreenElement){document.exitFullscreen?.();}else{document.documentElement.requestFullscreen?.().catch(()=>{});}}document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);document.getElementById('full').onclick=full;document.getElementById('print').onclick=()=>window.print();window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;let k=e.key;if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();show(current+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();show(current-1)}else if(k==='Home'){e.preventDefault();show(0)}else if(k==='End'){e.preventDefault();show(slides.length-1)}else if(k.toLowerCase()==='f'){full()}});window.addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);let touchX=null;stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{if(touchX===null)return;let d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>70)show(current+(d<0?1:-1));touchX=null},{passive:true});show((parseInt(location.hash.slice(1))||1)-1);fit();</script></body></html>
